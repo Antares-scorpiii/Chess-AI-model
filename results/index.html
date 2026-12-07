@@ -6,15 +6,15 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A personal chess AI trained on your own Lichess games">
+        <meta name="description" content="A chess bot that plays like me, trained on my Lichess games">
       
       
       
       
-        <link rel="prev" href="../setup/">
+        <link rel="prev" href="../training/">
       
       
-        <link rel="next" href="../maia/">
+        <link rel="next" href="../browser/">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>Behavioral Cloning - Chess AI</title>
+        <title>Results - Chess AI</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#behavioral-cloning-model" class="md-skip">
+        <a href="#results" class="md-skip">
           Skip to content
         </a>
       
@@ -112,7 +112,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Behavioral Cloning
+              Results
             
           </span>
         </div>
@@ -178,7 +178,7 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/your-username/chess-ai" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/Antares-scorpiii/Chess-AI-model" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
@@ -215,7 +215,7 @@
   
     
   
-  Home
+  Overview
 
       </a>
     </li>
@@ -228,38 +228,16 @@
   
   
     <li class="md-tabs__item">
-      <a href="../setup/" class="md-tabs__link">
+      <a href="../models/" class="md-tabs__link">
         
   
   
     
-  
-  Getting Started
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
-          
-  
   
   Models
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -269,13 +247,53 @@
   
   
     <li class="md-tabs__item">
-      <a href="../encoding/" class="md-tabs__link">
+      <a href="../training/" class="md-tabs__link">
         
   
   
     
   
-  Board Encoding
+  Training & evaluation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Results
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../browser/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  In the browser
 
       </a>
     </li>
@@ -290,53 +308,15 @@
     
     
       <li class="md-tabs__item">
-        <a href="../deployment/" class="md-tabs__link">
+        <a href="../encoding/" class="md-tabs__link">
           
   
   
-  Deployment
+  Appendix
 
         </a>
       </li>
     
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../frontend/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Frontend
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../references/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  References
-
-      </a>
-    </li>
   
 
       
@@ -372,7 +352,7 @@
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/your-username/chess-ai" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/Antares-scorpiii/Chess-AI-model" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
@@ -399,7 +379,7 @@
   <span class="md-ellipsis">
     
   
-    Home
+    Overview
   
 
     
@@ -419,14 +399,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../setup/" class="md-nav__link">
+      <a href="../models/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Getting Started
+    Models
   
 
     
@@ -443,38 +423,17 @@
       
   
   
-    
   
   
-  
-    
-    
-    
-    
-      
+    <li class="md-nav__item">
+      <a href="../training/" class="md-nav__link">
         
-        
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
-            
   
   
   <span class="md-ellipsis">
     
   
-    Models
+    Training & evaluation
   
 
     
@@ -482,22 +441,13 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Models
+      </a>
+    </li>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
+    
+      
+      
   
   
     
@@ -519,7 +469,7 @@
   <span class="md-ellipsis">
     
   
-    Behavioral Cloning
+    Results
   
 
     
@@ -537,7 +487,7 @@
   <span class="md-ellipsis">
     
   
-    Behavioral Cloning
+    Results
   
 
     
@@ -563,10 +513,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-it-does" class="md-nav__link">
+  <a href="#behavioral-resnet-from-scratch" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What it does
+        behavioral (ResNet, from scratch)
       
     </span>
   </a>
@@ -574,60 +524,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#architecture-chessnet" class="md-nav__link">
+  <a href="#maia-lc0-se-resnet" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Architecture: ChessNet
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Architecture: ChessNet">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#why-4096-outputs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why 4096 outputs?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#residual-blocks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Residual blocks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#config-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Config options
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#training-loop" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Training loop
+        maia (Lc0 SE-ResNet)
       
     </span>
   </a>
@@ -635,21 +535,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-the-model-learns-and-doesnt" class="md-nav__link">
+  <a href="#maia3-transformer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What the model learns (and doesn't)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#alternative-approaches-considered" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Alternative approaches considered
+        maia3 (transformer)
       
     </span>
   </a>
@@ -663,42 +552,6 @@
     </li>
   
 
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../maia/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Maia Finetuning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
     
       
       
@@ -707,14 +560,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../encoding/" class="md-nav__link">
+      <a href="../browser/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Board Encoding
+    In the browser
   
 
     
@@ -747,17 +600,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Deployment
+    Appendix
   
 
     
@@ -768,12 +621,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Deployment
+    Appendix
   
 
           </label>
@@ -786,14 +639,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../deployment/" class="md-nav__link">
+      <a href="../encoding/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ONNX Export & Quantization
+    Encodings
   
 
     
@@ -809,68 +662,6 @@
             
               
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../browser/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Browser Inference
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../frontend/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Frontend
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
   
   
   
@@ -892,6 +683,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -923,10 +722,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-it-does" class="md-nav__link">
+  <a href="#behavioral-resnet-from-scratch" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What it does
+        behavioral (ResNet, from scratch)
       
     </span>
   </a>
@@ -934,60 +733,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#architecture-chessnet" class="md-nav__link">
+  <a href="#maia-lc0-se-resnet" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Architecture: ChessNet
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Architecture: ChessNet">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#why-4096-outputs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why 4096 outputs?
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#residual-blocks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Residual blocks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#config-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Config options
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#training-loop" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Training loop
+        maia (Lc0 SE-ResNet)
       
     </span>
   </a>
@@ -995,21 +744,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-the-model-learns-and-doesnt" class="md-nav__link">
+  <a href="#maia3-transformer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What the model learns (and doesn't)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#alternative-approaches-considered" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Alternative approaches considered
+        maia3 (transformer)
       
     </span>
   </a>
@@ -1036,90 +774,717 @@
   
 
 
-<h1 id="behavioral-cloning-model">Behavioral Cloning Model</h1>
-<h2 id="what-it-does">What it does</h2>
-<p>Behavioral cloning frames move prediction as a classification problem. For every position you faced in your Lichess games, the model is given the board state and trained to predict which move you played. At inference time, it scores all legal moves and picks the one with the highest logit.</p>
-<p>This is the simplest possible approach to building a personal chess AI. It doesn't understand chess in any deep sense — it's learning a statistical map from positions to your moves.</p>
-<h2 id="architecture-chessnet">Architecture: ChessNet</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Input: (batch, 19, 8, 8)
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  → Conv2d(19, channels, 3, padding=1) + BN + ReLU       [input conv]
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  → ResBlock × num_res_blocks                              [body]
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  → Flatten → Linear(channels*64, 512) → ReLU → Dropout   [policy head]
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  → Linear(512, 4096)                                      [output]
-</code></pre></div>
-<p>The output is 4096 logits — one for every possible (from_square, to_square) pair (64 × 64). Illegal moves just get low scores since they're never in the training data. At inference, we take only the highest-scoring legal move.</p>
-<h3 id="why-4096-outputs">Why 4096 outputs?</h3>
-<p>The simplest encoding: a move is a (from, to) pair. 64 squares × 64 squares = 4096. This over-counts — most pairs are illegal — but it avoids having to maintain a separate move indexing scheme. The behavioral model doesn't deal with promotions separately; queen promotion is assumed by default.</p>
-<h3 id="residual-blocks">Residual blocks</h3>
-<p>Each ResBlock is:
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>x → Conv → BN → ReLU → Conv → BN → (+residual) → ReLU
-</code></pre></div></p>
-<p>No squeeze-and-excitation (unlike Maia). Simpler, faster to train, good enough for behavioral cloning.</p>
-<h3 id="config-options">Config options</h3>
+<h1 id="results">Results</h1>
+<p>Generated by <code>scripts/sweep.py</code> from <code>experiments/runs/</code>. Do not edit by hand.</p>
+<p>Data: <code>demo/games.pgn</code>, split <strong>by game</strong> 80/10/10 (seed 42). Mirrored augmentation copies are used for training only. The best run per model is chosen on <strong>validation</strong> only: highest top-1, and runs within 0.5 pt of it count as tied, broken by the lower validation loss. Test numbers are reported, never used to choose.</p>
+<p>All metrics are computed over <strong>legal moves only</strong>, as the site plays them:</p>
+<ul>
+<li><strong>top-1</strong>: the model's highest-scoring legal move is the move I played</li>
+<li><strong>top-5</strong>: my move is among its five highest-scoring legal moves</li>
+<li><strong>loss</strong>: cross-entropy over legal moves (lower is better)</li>
+<li><strong>macro / weighted P, R, F1</strong>: precision, recall and F1 over move classes, averaged equally / by frequency</li>
+</ul>
+<p>Raw (unmasked) metrics are in <code>experiments/summary.csv</code>.</p>
+<h2 id="behavioral-resnet-from-scratch">behavioral (ResNet, from scratch)</h2>
+<p>Best run (the one <code>make site</code> ships): <strong>b03-lr1e-3</strong></p>
 <table>
 <thead>
 <tr>
-<th>Parameter</th>
-<th>Default</th>
-<th>What it does</th>
+<th>run</th>
+<th>channels</th>
+<th>num_res_blocks</th>
+<th>dropout</th>
+<th>lr</th>
+<th>weight_decay</th>
+<th>batch_size</th>
+<th>epochs</th>
+<th>val top-1</th>
+<th>test top-1</th>
+<th>test top-5</th>
+<th>test loss</th>
+<th>macro F1</th>
+<th>weighted P</th>
+<th>weighted R</th>
+<th>weighted F1</th>
+<th>best epoch</th>
+<th>train s</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>channels</code></td>
+<td>b00-deployed (reference*)</td>
 <td>64</td>
-<td>Width of all conv layers</td>
-</tr>
-<tr>
-<td><code>num_res_blocks</code></td>
 <td>4</td>
-<td>Depth of the residual body</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+<td>49.40</td>
+<td>50.74</td>
+<td>82.12</td>
+<td>1.682</td>
+<td>28.20</td>
+<td>47.26</td>
+<td>50.74</td>
+<td>47.17</td>
+<td>None</td>
+<td>None</td>
 </tr>
 <tr>
-<td><code>dropout</code></td>
+<td>b08-128ch-6blocks-lr3e-4</td>
+<td>128</td>
+<td>6</td>
 <td>0.15</td>
-<td>Dropout in policy head</td>
-</tr>
-<tr>
-<td><code>use_value_head</code></td>
-<td>false</td>
-<td>Adds a value prediction head (unused in inference)</td>
-</tr>
-<tr>
-<td><code>lr</code></td>
-<td>0.0001</td>
-<td>Initial learning rate</td>
-</tr>
-<tr>
-<td><code>lr_scheduler</code></td>
-<td>cosine</td>
-<td><code>cosine</code> or <code>step</code></td>
-</tr>
-<tr>
-<td><code>epochs</code></td>
+<td>0.0003</td>
+<td>0.0005</td>
+<td>128</td>
 <td>30</td>
-<td>Max training epochs</td>
+<td>35.06</td>
+<td>36.34</td>
+<td>68.63</td>
+<td>2.566</td>
+<td>18.28</td>
+<td>34.01</td>
+<td>36.34</td>
+<td>33.52</td>
+<td>20</td>
+<td>863.3</td>
+</tr>
+<tr>
+<td>b03-lr1e-3</td>
+<td>64</td>
+<td>4</td>
+<td>0.15</td>
+<td>0.001</td>
+<td>0.0005</td>
+<td>128</td>
+<td>30</td>
+<td>34.97</td>
+<td>37.02</td>
+<td>69.69</td>
+<td>2.353</td>
+<td>19.65</td>
+<td>34.63</td>
+<td>37.02</td>
+<td>34.47</td>
+<td>30</td>
+<td>603.8</td>
+</tr>
+<tr>
+<td>b02-lr3e-4</td>
+<td>64</td>
+<td>4</td>
+<td>0.15</td>
+<td>0.0003</td>
+<td>0.0005</td>
+<td>128</td>
+<td>30</td>
+<td>34.90</td>
+<td>35.71</td>
+<td>68.79</td>
+<td>2.434</td>
+<td>17.69</td>
+<td>34.00</td>
+<td>35.71</td>
+<td>33.07</td>
+<td>23</td>
+<td>352.3</td>
+</tr>
+<tr>
+<td>b07-bs256-lr3e-4</td>
+<td>64</td>
+<td>4</td>
+<td>0.15</td>
+<td>0.0003</td>
+<td>0.0005</td>
+<td>256</td>
+<td>30</td>
+<td>34.10</td>
+<td>36.04</td>
+<td>68.97</td>
+<td>2.523</td>
+<td>18.37</td>
+<td>34.23</td>
+<td>36.04</td>
+<td>33.70</td>
+<td>27</td>
+<td>309.7</td>
+</tr>
+<tr>
+<td>b01-baseline</td>
+<td>64</td>
+<td>4</td>
+<td>0.15</td>
+<td>0.0001</td>
+<td>0.0005</td>
+<td>128</td>
+<td>30</td>
+<td>32.87</td>
+<td>34.68</td>
+<td>67.63</td>
+<td>2.444</td>
+<td>15.39</td>
+<td>31.71</td>
+<td>34.68</td>
+<td>31.91</td>
+<td>29</td>
+<td>377.6</td>
+</tr>
+<tr>
+<td>b05-128ch</td>
+<td>128</td>
+<td>4</td>
+<td>0.15</td>
+<td>0.0001</td>
+<td>0.0005</td>
+<td>128</td>
+<td>30</td>
+<td>32.83</td>
+<td>34.68</td>
+<td>66.96</td>
+<td>2.465</td>
+<td>16.00</td>
+<td>32.97</td>
+<td>34.68</td>
+<td>31.84</td>
+<td>14</td>
+<td>715.7</td>
+</tr>
+<tr>
+<td>b04-dropout0.3</td>
+<td>64</td>
+<td>4</td>
+<td>0.3</td>
+<td>0.0001</td>
+<td>0.0005</td>
+<td>128</td>
+<td>30</td>
+<td>32.47</td>
+<td>34.38</td>
+<td>66.54</td>
+<td>2.498</td>
+<td>15.11</td>
+<td>31.11</td>
+<td>34.38</td>
+<td>31.18</td>
+<td>27</td>
+<td>400.5</td>
+</tr>
+<tr>
+<td>b06-6blocks</td>
+<td>64</td>
+<td>6</td>
+<td>0.15</td>
+<td>0.0001</td>
+<td>0.0005</td>
+<td>128</td>
+<td>30</td>
+<td>32.13</td>
+<td>33.80</td>
+<td>66.33</td>
+<td>2.529</td>
+<td>15.19</td>
+<td>31.36</td>
+<td>33.80</td>
+<td>31.07</td>
+<td>23</td>
+<td>470.4</td>
+</tr>
+<tr>
+<td>b09-lr1e-3-60ep</td>
+<td>64</td>
+<td>4</td>
+<td>0.15</td>
+<td>0.001</td>
+<td>0.0005</td>
+<td>128</td>
+<td>60</td>
+<td>31.62</td>
+<td>32.65</td>
+<td>65.44</td>
+<td>2.563</td>
+<td>15.13</td>
+<td>32.05</td>
+<td>32.65</td>
+<td>29.73</td>
+<td>20</td>
+<td>315.2</td>
 </tr>
 </tbody>
 </table>
-<h2 id="training-loop">Training loop</h2>
-<ul>
-<li><strong>Loss</strong>: Cross-entropy on the move index</li>
-<li><strong>Optimizer</strong>: Adam with <code>weight_decay=0.0005</code></li>
-<li><strong>LR schedule</strong>: Cosine annealing over all epochs</li>
-<li><strong>Gradient clipping</strong>: norm 1.0</li>
-<li><strong>Early stopping</strong>: patience 5 epochs on val accuracy</li>
-<li><strong>Validation split</strong>: 10% held out randomly</li>
-</ul>
-<p>The training loop logs <code>train_loss</code>, <code>val_loss</code>, <code>train_acc</code>, <code>val_acc</code>, and <code>top5_val_acc</code> to MLflow at every epoch.</p>
-<p><code>top5_val_acc</code> is usually more meaningful than top-1 — if your actual move is in the top 5 predictions, the model understands the position even if it doesn't rank your exact choice first.</p>
-<h2 id="what-the-model-learns-and-doesnt">What the model learns (and doesn't)</h2>
-<p>It learns opening tendencies — if you always play the Sicilian, it will too. It learns your tactical habits at a surface level. It doesn't learn anything about the clock, game phase transitions, or opponent-specific adjustments.</p>
-<p>The biggest limitation is data sparsity: most positions are unique. The model is essentially interpolating from the nearest positions it's seen. This works fine in the opening but degrades in complex middlegames and endgames where your game history has thin coverage.</p>
-<h2 id="alternative-approaches-considered">Alternative approaches considered</h2>
-<p><strong>Monte Carlo Tree Search on top of the policy network</strong>: Would produce stronger play but defeats the point — we want it to play like you, not play well.</p>
-<p><strong>Recurrent models over move sequences</strong>: Could capture temporal patterns in your games (e.g., you tend to castle early) but significantly more complex to train and the gains over a position-only model are marginal for this use case.</p>
-<p><strong>Separate value head</strong>: The architecture supports it (<code>use_value_head: true</code>) but it's off by default. Training a value head from behavioral cloning data is noisy — the game result isn't a good signal for position quality from an intermediate position.</p>
+<h2 id="maia-lc0-se-resnet">maia (Lc0 SE-ResNet)</h2>
+<p>Best run (the one <code>make site</code> ships): <strong>maia-ft-lr3e-5-3ep</strong></p>
+<p><code>base</code> columns are the untouched pretrained checkpoint on the same test games.</p>
+<table>
+<thead>
+<tr>
+<th>run</th>
+<th>ELO</th>
+<th>finetune_lr</th>
+<th>finetune_batch_size</th>
+<th>finetune_epochs</th>
+<th>finetune_weight_decay</th>
+<th>val top-1</th>
+<th>test top-1</th>
+<th>test top-5</th>
+<th>test loss</th>
+<th>macro F1</th>
+<th>weighted P</th>
+<th>weighted R</th>
+<th>weighted F1</th>
+<th>base test top-1</th>
+<th>best epoch</th>
+<th>train s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>maia-deployed (reference*)</td>
+<td>1300</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+<td>57.54</td>
+<td>60.10</td>
+<td>92.64</td>
+<td>1.222</td>
+<td>57.85</td>
+<td>61.73</td>
+<td>60.10</td>
+<td>59.52</td>
+<td></td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td>maia-ft-lr3e-5-3ep-wd0.1</td>
+<td>1200</td>
+<td>3e-05</td>
+<td>128</td>
+<td>3</td>
+<td>0.1</td>
+<td>53.58</td>
+<td>55.42</td>
+<td>90.21</td>
+<td>1.380</td>
+<td>50.41</td>
+<td>57.23</td>
+<td>55.42</td>
+<td>54.78</td>
+<td>52.01</td>
+<td>3</td>
+<td>42.4</td>
+</tr>
+<tr>
+<td>maia-ft-lr3e-5-3ep</td>
+<td>1200</td>
+<td>3e-05</td>
+<td>128</td>
+<td>3</td>
+<td>None</td>
+<td>53.57</td>
+<td>55.51</td>
+<td>90.25</td>
+<td>1.380</td>
+<td>50.59</td>
+<td>57.30</td>
+<td>55.51</td>
+<td>54.87</td>
+<td>52.01</td>
+<td>3</td>
+<td>43.8</td>
+</tr>
+<tr>
+<td>maia-ft-lr1e-5</td>
+<td>1200</td>
+<td>1e-05</td>
+<td>128</td>
+<td>20</td>
+<td>None</td>
+<td>53.33</td>
+<td>54.76</td>
+<td>89.68</td>
+<td>1.412</td>
+<td>50.18</td>
+<td>56.10</td>
+<td>54.76</td>
+<td>53.86</td>
+<td>52.01</td>
+<td>2</td>
+<td>74.9</td>
+</tr>
+<tr>
+<td>maia-ft-lr3e-5</td>
+<td>1200</td>
+<td>3e-05</td>
+<td>128</td>
+<td>20</td>
+<td>None</td>
+<td>53.21</td>
+<td>55.09</td>
+<td>90.21</td>
+<td>1.383</td>
+<td>50.07</td>
+<td>56.74</td>
+<td>55.09</td>
+<td>54.37</td>
+<td>52.01</td>
+<td>2</td>
+<td>70.0</td>
+</tr>
+<tr>
+<td>maia-ft-lr1e-5-3ep</td>
+<td>1200</td>
+<td>1e-05</td>
+<td>128</td>
+<td>3</td>
+<td>None</td>
+<td>53.20</td>
+<td>54.75</td>
+<td>89.67</td>
+<td>1.413</td>
+<td>50.26</td>
+<td>56.13</td>
+<td>54.75</td>
+<td>53.81</td>
+<td>52.01</td>
+<td>2</td>
+<td>45.5</td>
+</tr>
+<tr>
+<td>maia-ft-lr1e-4</td>
+<td>1200</td>
+<td>0.0001</td>
+<td>128</td>
+<td>20</td>
+<td>None</td>
+<td>52.76</td>
+<td>54.74</td>
+<td>90.13</td>
+<td>1.404</td>
+<td>50.11</td>
+<td>56.61</td>
+<td>54.74</td>
+<td>54.07</td>
+<td>52.01</td>
+<td>2</td>
+<td>69.8</td>
+</tr>
+<tr>
+<td>maia-base-1200</td>
+<td>1200</td>
+<td>1e-05</td>
+<td>128</td>
+<td>0</td>
+<td>None</td>
+<td>50.95</td>
+<td>52.01</td>
+<td>86.89</td>
+<td>1.663</td>
+<td>50.18</td>
+<td>52.89</td>
+<td>52.01</td>
+<td>50.66</td>
+<td>52.01</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>maia-ft-lr3e-4</td>
+<td>1200</td>
+<td>0.0003</td>
+<td>128</td>
+<td>20</td>
+<td>None</td>
+<td>50.95</td>
+<td>52.01</td>
+<td>86.89</td>
+<td>1.663</td>
+<td>50.18</td>
+<td>52.89</td>
+<td>52.01</td>
+<td>50.66</td>
+<td>52.01</td>
+<td>0</td>
+<td>42.7</td>
+</tr>
+<tr>
+<td>maia-base-1300</td>
+<td>1300</td>
+<td>1e-05</td>
+<td>128</td>
+<td>0</td>
+<td>None</td>
+<td>50.52</td>
+<td>52.39</td>
+<td>87.15</td>
+<td>1.668</td>
+<td>49.93</td>
+<td>53.48</td>
+<td>52.39</td>
+<td>51.13</td>
+<td>52.39</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>maia-base-1100</td>
+<td>1100</td>
+<td>1e-05</td>
+<td>128</td>
+<td>0</td>
+<td>None</td>
+<td>50.41</td>
+<td>52.59</td>
+<td>87.40</td>
+<td>1.649</td>
+<td>50.25</td>
+<td>53.60</td>
+<td>52.59</td>
+<td>51.28</td>
+<td>52.59</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>maia-base-1400</td>
+<td>1400</td>
+<td>1e-05</td>
+<td>128</td>
+<td>0</td>
+<td>None</td>
+<td>50.41</td>
+<td>51.91</td>
+<td>86.83</td>
+<td>1.669</td>
+<td>49.95</td>
+<td>53.58</td>
+<td>51.91</td>
+<td>50.87</td>
+<td>51.91</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>maia-base-1500</td>
+<td>1500</td>
+<td>1e-05</td>
+<td>128</td>
+<td>0</td>
+<td>None</td>
+<td>50.09</td>
+<td>51.64</td>
+<td>86.77</td>
+<td>1.719</td>
+<td>49.71</td>
+<td>53.37</td>
+<td>51.64</td>
+<td>50.60</td>
+<td>51.64</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>maia-base-1600</td>
+<td>1600</td>
+<td>1e-05</td>
+<td>128</td>
+<td>0</td>
+<td>None</td>
+<td>48.86</td>
+<td>51.19</td>
+<td>85.94</td>
+<td>1.756</td>
+<td>49.49</td>
+<td>53.02</td>
+<td>51.19</td>
+<td>50.31</td>
+<td>51.19</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>maia-base-1700</td>
+<td>1700</td>
+<td>1e-05</td>
+<td>128</td>
+<td>0</td>
+<td>None</td>
+<td>48.37</td>
+<td>50.24</td>
+<td>85.91</td>
+<td>1.789</td>
+<td>47.82</td>
+<td>52.13</td>
+<td>50.24</td>
+<td>49.36</td>
+<td>50.24</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>maia-base-1800</td>
+<td>1800</td>
+<td>1e-05</td>
+<td>128</td>
+<td>0</td>
+<td>None</td>
+<td>47.82</td>
+<td>49.85</td>
+<td>85.10</td>
+<td>1.790</td>
+<td>47.51</td>
+<td>51.58</td>
+<td>49.85</td>
+<td>48.86</td>
+<td>49.85</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>maia-base-1900</td>
+<td>1900</td>
+<td>1e-05</td>
+<td>128</td>
+<td>0</td>
+<td>None</td>
+<td>46.21</td>
+<td>48.53</td>
+<td>84.92</td>
+<td>1.856</td>
+<td>47.63</td>
+<td>51.51</td>
+<td>48.53</td>
+<td>47.93</td>
+<td>48.53</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="maia3-transformer">maia3 (transformer)</h2>
+<p>Best run (the one <code>make site</code> ships): <strong>maia3-ft-lr3e-5-3ep</strong></p>
+<p><code>base</code> columns are the untouched pretrained checkpoint on the same test games.</p>
+<table>
+<thead>
+<tr>
+<th>run</th>
+<th>maia3_size</th>
+<th>elo_override</th>
+<th>finetune_lr</th>
+<th>finetune_batch_size</th>
+<th>finetune_epochs</th>
+<th>freeze_blocks</th>
+<th>maia3_dropout</th>
+<th>finetune_weight_decay</th>
+<th>val top-1</th>
+<th>test top-1</th>
+<th>test top-5</th>
+<th>test loss</th>
+<th>macro F1</th>
+<th>weighted P</th>
+<th>weighted R</th>
+<th>weighted F1</th>
+<th>base test top-1</th>
+<th>best epoch</th>
+<th>train s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>maia3-ft-lr1e-5-3ep</td>
+<td>maia3-23m</td>
+<td>None</td>
+<td>1e-05</td>
+<td>128</td>
+<td>3</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+<td>56.50</td>
+<td>58.60</td>
+<td>91.70</td>
+<td>1.304</td>
+<td>55.63</td>
+<td>60.06</td>
+<td>58.60</td>
+<td>58.13</td>
+<td>55.63</td>
+<td>3</td>
+<td>4298.6</td>
+</tr>
+<tr>
+<td>maia3-ft-lr3e-5-3ep</td>
+<td>maia3-23m</td>
+<td>None</td>
+<td>3e-05</td>
+<td>128</td>
+<td>3</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+<td>56.40</td>
+<td>58.48</td>
+<td>91.79</td>
+<td>1.294</td>
+<td>56.00</td>
+<td>60.21</td>
+<td>58.48</td>
+<td>57.81</td>
+<td>55.63</td>
+<td>1</td>
+<td>4209.7</td>
+</tr>
+<tr>
+<td>maia3-base</td>
+<td>maia3-23m</td>
+<td>None</td>
+<td>1e-05</td>
+<td>128</td>
+<td>0</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+<td>54.16</td>
+<td>55.63</td>
+<td>90.35</td>
+<td>1.363</td>
+<td>54.53</td>
+<td>57.49</td>
+<td>55.63</td>
+<td>54.74</td>
+<td>55.63</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>maia3-base-rating1500</td>
+<td>maia3-23m</td>
+<td>1500</td>
+<td>1e-05</td>
+<td>128</td>
+<td>0</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+<td>53.49</td>
+<td>55.16</td>
+<td>90.03</td>
+<td>1.400</td>
+<td>53.79</td>
+<td>57.27</td>
+<td>55.16</td>
+<td>54.36</td>
+<td>55.16</td>
+<td>0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+<p>* Reference: the model that was deployed before this work. It was trained with the old random split, so most of these test games were in its training data and its numbers are optimistic.</p>
+<p>Per-epoch curves for every run are in <code>experiments/runs/&lt;model&gt;/&lt;run&gt;/history.csv</code>; hyperparameters in <code>config.yaml</code>; final metrics in <code>metrics.json</code>. All runs in one table: <code>experiments/summary.csv</code>.</p>
 
 
 

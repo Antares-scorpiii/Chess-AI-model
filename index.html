@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A personal chess AI trained on your own Lichess games">
+        <meta name="description" content="A chess bot that plays like me, trained on my Lichess games">
       
       
       
       
       
-        <link rel="next" href="setup/">
+        <link rel="next" href="models/">
       
       
         
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#chess-ai" class="md-skip">
+        <a href="#a-chess-bot-that-plays-like-me" class="md-skip">
           Skip to content
         </a>
       
@@ -110,7 +110,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Home
+              Overview
             
           </span>
         </div>
@@ -176,7 +176,7 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/your-username/chess-ai" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/Antares-scorpiii/Chess-AI-model" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
@@ -215,7 +215,7 @@
   
     
   
-  Home
+  Overview
 
       </a>
     </li>
@@ -228,36 +228,16 @@
   
   
     <li class="md-tabs__item">
-      <a href="setup/" class="md-tabs__link">
+      <a href="models/" class="md-tabs__link">
         
   
   
     
-  
-  Getting Started
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="behavioral/" class="md-tabs__link">
-          
-  
   
   Models
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -267,13 +247,51 @@
   
   
     <li class="md-tabs__item">
-      <a href="encoding/" class="md-tabs__link">
+      <a href="training/" class="md-tabs__link">
         
   
   
     
   
-  Board Encoding
+  Training & evaluation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="results/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Results
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="browser/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  In the browser
 
       </a>
     </li>
@@ -288,53 +306,15 @@
     
     
       <li class="md-tabs__item">
-        <a href="deployment/" class="md-tabs__link">
+        <a href="encoding/" class="md-tabs__link">
           
   
   
-  Deployment
+  Appendix
 
         </a>
       </li>
     
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="frontend/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Frontend
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="references/" class="md-tabs__link">
-        
-  
-  
-    
-  
-  References
-
-      </a>
-    </li>
   
 
       
@@ -370,7 +350,7 @@
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/your-username/chess-ai" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/Antares-scorpiii/Chess-AI-model" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
@@ -406,7 +386,7 @@
   <span class="md-ellipsis">
     
   
-    Home
+    Overview
   
 
     
@@ -424,7 +404,7 @@
   <span class="md-ellipsis">
     
   
-    Home
+    Overview
   
 
     
@@ -450,10 +430,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-idea" class="md-nav__link">
+  <a href="#the-problem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The idea
+        The problem
       
     </span>
   </a>
@@ -461,10 +441,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#two-approaches" class="md-nav__link">
+  <a href="#three-approaches" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Two approaches
+        Three approaches
       
     </span>
   </a>
@@ -472,10 +452,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-it-runs" class="md-nav__link">
+  <a href="#results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How it runs
+        Results
       
     </span>
   </a>
@@ -483,10 +463,54 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#navigation" class="md-nav__link">
+  <a href="#making-the-numbers-honest" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Navigation
+        Making the numbers honest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-went-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What went wrong
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shipping-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shipping it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducible-and-not-just-for-my-games" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducible, and not just for my games
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-and-next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits and next steps
       
     </span>
   </a>
@@ -508,51 +532,8 @@
   
   
     <li class="md-nav__item">
-      <a href="setup/" class="md-nav__link">
+      <a href="models/" class="md-nav__link">
         
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Getting Started
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
@@ -566,82 +547,10 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Models
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="behavioral/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Behavioral Cloning
-  
-
-    
-  </span>
-  
-  
-
       </a>
     </li>
   
 
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="maia/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Maia Finetuning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
     
       
       
@@ -650,14 +559,14 @@
   
   
     <li class="md-nav__item">
-      <a href="encoding/" class="md-nav__link">
+      <a href="training/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Board Encoding
+    Training & evaluation
   
 
     
@@ -676,67 +585,15 @@
   
   
   
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Deployment
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Deployment
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
     <li class="md-nav__item">
-      <a href="deployment/" class="md-nav__link">
+      <a href="results/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    ONNX Export & Quantization
+    Results
   
 
     
@@ -748,10 +605,9 @@
     </li>
   
 
-              
-            
-              
-                
+    
+      
+      
   
   
   
@@ -764,7 +620,86 @@
   <span class="md-ellipsis">
     
   
-    Browser Inference
+    In the browser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="encoding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encodings
   
 
     
@@ -778,42 +713,8 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="frontend/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Frontend
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
+              
+                
   
   
   
@@ -835,6 +736,14 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -866,10 +775,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-idea" class="md-nav__link">
+  <a href="#the-problem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The idea
+        The problem
       
     </span>
   </a>
@@ -877,10 +786,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#two-approaches" class="md-nav__link">
+  <a href="#three-approaches" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Two approaches
+        Three approaches
       
     </span>
   </a>
@@ -888,10 +797,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-it-runs" class="md-nav__link">
+  <a href="#results" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How it runs
+        Results
       
     </span>
   </a>
@@ -899,10 +808,54 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#navigation" class="md-nav__link">
+  <a href="#making-the-numbers-honest" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Navigation
+        Making the numbers honest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-went-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What went wrong
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shipping-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shipping it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducible-and-not-just-for-my-games" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducible, and not just for my games
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits-and-next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits and next steps
       
     </span>
   </a>
@@ -929,26 +882,161 @@
   
 
 
-<h1 id="chess-ai">Chess AI</h1>
-<p>This project trains two different chess models on your personal Lichess game history and serves them in a browser-based interface. The goal isn't to build the strongest engine — it's to build one that plays like <em>you</em>.</p>
-<h2 id="the-idea">The idea</h2>
-<p>Most chess engines optimize for best play. Maia flipped this: instead of asking "what's the best move?", it asks "what move would a human at this ELO play?" This project takes that further — instead of a generic 1100-rated human, what move would <em>you</em> play?</p>
-<h2 id="two-approaches">Two approaches</h2>
-<p><strong>Behavioral cloning</strong> — treat your game history as a dataset. For every position you faced, record which move you played. Train a neural network to predict that move given the board. Simple, fast, works reasonably well.</p>
-<p><strong>Maia finetuning</strong> — start from a pretrained Maia checkpoint (which already understands human-like chess at a given ELO) and finetune it on your specific games. More expensive to set up but produces a stronger model because the base already has deep knowledge of human patterns.</p>
-<h2 id="how-it-runs">How it runs</h2>
-<p>Both models are exported to ONNX and INT8 quantized, then loaded directly in the browser using ONNX Runtime Web. There is no server doing inference — everything runs in the user's browser tab via WebAssembly.</p>
-<h2 id="navigation">Navigation</h2>
+<h1 id="a-chess-bot-that-plays-like-me">A chess bot that plays like me</h1>
+<p>Chess engines are built to find the best move. I wanted one that finds <em>my</em> move: the one I would actually play
+in a position, including the mistakes. This project trains three neural networks on 3,420 of my Lichess games,
+measures how often each one predicts what I played, and puts all three on a website where anyone can play against
+them. Everything runs in the visitor's browser; there is no server.</p>
+<p><strong><a href="https://chess-ai-bot-beta.vercel.app/">Play against it</a></strong> · <a href="https://github.com/Antares-scorpiii/Chess-AI-model">Source code</a></p>
+<table>
+<thead>
+<tr>
+<th>At a glance</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>3,420 rapid and blitz games, 118,278 positions where I was to move (median rating about 1290)</td>
+</tr>
+<tr>
+<td>Models</td>
+<td>a ResNet trained from scratch, maia (finetuned), maia3, a 23M-parameter transformer (finetuned)</td>
+</tr>
+<tr>
+<td>Best result</td>
+<td>maia3: 58.5% of my moves predicted on games it never saw, up from 55.6% before finetuning</td>
+</tr>
+<tr>
+<td>Shipped</td>
+<td>three int8 models of 5 to 25 MB, run with ONNX Runtime Web; only the one you pick is downloaded</td>
+</tr>
+<tr>
+<td>Compute</td>
+<td>one laptop GPU (GTX 1660 Ti, 6 GB)</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>Python, PyTorch, python-chess, ONNX, JavaScript (Chessground, chess.js), uv, make, MkDocs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-problem">The problem</h2>
+<p>A model sees a position from one of my games and has to say which move I played. It is scored on games it never
+saw during training.</p>
+<figure>
+<p><img alt="maia3's guesses on a test position" src="assets/example-prediction.svg" width="320" /></p>
+<figcaption>
+<p>A position from one of my test games (Black to move). maia3's three most likely moves, before any finetuning: <strong>O-O</strong> 52%, <strong>Nc4</strong> 25%, <strong>Qg6</strong> 5%. I played <strong>O-O</strong> (green).</p>
+</figcaption>
+</figure>
+<p>This is harder than it sounds, and the ceiling is low. I don't play the same move every time I reach a similar
+position, so even a perfect model of me would be right well under 100% of the time. Research models built to
+predict human moves score in the 50s. The headline metric is <strong>top-1</strong>: how often the model's first choice is
+the move I played. <strong>Top-5</strong>, whether my move is among its five best, shows how close the misses are.</p>
+<h2 id="three-approaches">Three approaches</h2>
+<p>I compared three ways of getting a model of one player, from "learn everything from my games" to "start from a
+model of millions of players and adjust it".</p>
+<p>The <strong>behavioral</strong> model is a residual network (<a href="https://arxiv.org/abs/1512.03385">He et al.</a>) trained only on my
+games. It sees the board and how much of my clock is left, and scores every from-square/to-square pair. It answers
+a simple question: how far does one person's game history get you on its own?</p>
+<p><strong>maia</strong> (<a href="https://arxiv.org/abs/2006.01855">McIlroy-Young et al., KDD 2020</a>) is a research model trained on
+millions of Lichess games to play like humans at one rating. There are nine versions, from 1100 to 1900. I scored
+all nine on my games, picked the best one on validation (1200), and finetuned it on my games.</p>
+<p><strong>maia3</strong> (<a href="https://arxiv.org/abs/2605.19091">Monroe et al., ICLR 2026</a>) is the newest model from the same lab: a
+transformer that treats each square as a token and takes both players' ratings as input, so one model covers every
+rating. I used the 23M-parameter release, wrote the data pipeline and finetuning loop for it (the authors released
+inference code only), and checked that my inputs match theirs exactly.</p>
+<p>How each one sees the board and what each one can't do: <a href="models/">Models</a>.</p>
+<h2 id="results">Results</h2>
+<p><img alt="Each model before and after training on my games" src="assets/graph-headline.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Top-1 before my games</th>
+<th>Top-1 after</th>
+<th>Top-5 after</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>behavioral</td>
+<td>n/a (starts from nothing)</td>
+<td>37.0%</td>
+<td>69.7%</td>
+<td>5.4 MB</td>
+</tr>
+<tr>
+<td>maia, 1200 band</td>
+<td>52.0%</td>
+<td>55.5%</td>
+<td>90.2%</td>
+<td>12.2 MB</td>
+</tr>
+<tr>
+<td>maia3, 23M</td>
+<td>55.6%</td>
+<td>58.5%</td>
+<td>91.8%</td>
+<td>24.8 MB</td>
+</tr>
+</tbody>
+</table>
+<p>Scores are on 342 test games (12,222 positions) that no model trained on or was chosen with.</p>
+<p>The clearest result is how much pretraining matters. Before seeing a single game of mine, maia3 already predicts my
+moves far better than a network trained on 2,700 of them. Finetuning then adds about three points to each
+pretrained model (3.5 for maia, 2.9 for maia3), and resampling the test games confirms both gains are real.
+Finetuned maia only catches up with maia3 before maia3 has seen any of my games. It only helped when kept short: the best finetunes ran three epochs, and longer ones started memorising my
+training games instead.</p>
+<h2 id="making-the-numbers-honest">Making the numbers honest</h2>
+<p>With 3,420 games it is easy to fool yourself, and I did at first. The model I had deployed before this project
+scored 50.7% on my test games. It had been tested on a random split of positions, so most "test" positions came
+from games it had trained on. Retrained properly, the same network scores 37.0%.</p>
+<p>So the evaluation was rebuilt before any tuning:</p>
 <ul>
-<li><strong><a href="setup/">Getting Started</a></strong> — clone, configure, run</li>
-<li><strong><a href="behavioral/">Behavioral Cloning</a></strong> — the architecture, training loop, and what the model actually learns</li>
-<li><strong><a href="maia/">Maia Finetuning</a></strong> — what Maia is, how finetuning works, what the data looks like</li>
-<li><strong><a href="encoding/">Board Encoding</a></strong> — the 19-plane and 112-plane formats in detail</li>
-<li><strong><a href="deployment/">ONNX Export &amp; Quantization</a></strong> — getting PyTorch models into the browser</li>
-<li><strong><a href="browser/">Browser Inference</a></strong> — ONNX Runtime Web, the ConvInteger problem, and how we fixed it</li>
-<li><strong><a href="frontend/">Frontend</a></strong> — Chessground, chess.js, the model toggle</li>
-<li><strong><a href="references/">References</a></strong> — papers, tools, and resources</li>
+<li>Games are split 80/10/10 into train, validation and test, so no game appears in two splits.</li>
+<li>Validation chooses everything: hyperparameters, when to stop training, and which run ships. Test is only
+  reported. Untouched pretrained models compete with the finetuned ones, so finetuning ships only if it wins.</li>
+<li>Every score counts legal moves only, because the site can only play legal moves.</li>
+<li>Confidence intervals come from resampling whole test games, since positions within a game are correlated.</li>
+<li>Every run writes its settings, per-epoch curves and final metrics to a folder that is committed with the code, so
+  every number on these pages can be traced back to a run.</li>
 </ul>
+<p>Details, every run, and the overfitting checks: <a href="training/">Training &amp; evaluation</a>. All runs in one table:
+<a href="results/">Results</a>.</p>
+<h2 id="what-went-wrong">What went wrong</h2>
+<p>Two bugs made maia play reasonable-looking chess at a fraction of its real accuracy, and neither raised an error.
+The weight loader squared a batch-norm variance that Lc0 stores in a field misleadingly called <code>bn_stddivs</code>. The
+input encoder filled in only the current position, while maia expects the last eight. Fixing the second one took the
+untouched model from 25% to 53% on a sample of my games. Only scoring against my real moves exposed them.</p>
+<p>Training was slow for a silly reason: the data loader fed the GPU one example at a time, so an epoch took 210
+seconds. Keeping the whole dataset in GPU memory and slicing batches there brought it to about 10. Separately, the
+laptop GPU turned out to be capped at 20 W of its 80 W.</p>
+<p>Not every experiment worked. A longer schedule for the best behavioral run came out worse, because early stopping
+ended it while the learning rate was still high. Bigger behavioral networks overfit sooner. A high learning rate
+wrecked maia in the first epoch, and because untouched models compete, that run simply kept the original weights.</p>
+<h2 id="shipping-it">Shipping it</h2>
+<p>The site is a static page. Each model is exported to ONNX and quantized to int8 so it downloads quickly, then runs
+on the visitor's CPU through ONNX Runtime Web. Only matrix multiplies are quantized, because the browser runtime has
+no int8 convolution kernel. The start screen shows each model's measured accuracy and size, and only the chosen one
+is downloaded. maia3 runs in a Web Worker, so the board stays responsive while it thinks (about 80 ms a move on my
+laptop). A parity check confirms that the browser builds exactly the same inputs as training, position by position.</p>
+<p>Size choices and deployment limits: <a href="browser/">In the browser</a>.</p>
+<h2 id="reproducible-and-not-just-for-my-games">Reproducible, and not just for my games</h2>
+<p>The whole pipeline is four commands: build the datasets, run every experiment, ship the best model of each kind
+to the site, serve it. Anyone can point it at their own games, from Lichess or any PGN file, and get the same
+analysis and a bot that plays like them. Instructions are in
+<a href="https://github.com/Antares-scorpiii/Chess-AI-model/blob/master/SETUP.md">SETUP.md</a> on GitHub.</p>
+<h2 id="limits-and-next-steps">Limits and next steps</h2>
+<p>None of the models looks ahead; they predict a move from the position alone. They don't model how long I think, so
+the bot's thinking time on the site is a random delay; maia3 has an unused output trained for that, which is the
+next thing to test. For maia3, freezing the lower layers and low-rank adapters were planned and cut for time. And
+3,420 games is not much: newer games, played after this snapshot, would make a cleaner test.</p>
+<p>How each model encodes the board: <a href="encoding/">Encodings</a>. Papers and books behind the project:
+<a href="references/">References</a>.</p>
 
 
 

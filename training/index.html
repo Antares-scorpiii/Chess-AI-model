@@ -1,0 +1,1487 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A chess bot that plays like me, trained on my Lichess games">
+      
+      
+      
+      
+        <link rel="prev" href="../models/">
+      
+      
+        <link rel="next" href="../results/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Training & evaluation - Chess AI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#training-evaluation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Chess AI" class="md-header__button md-logo" aria-label="Chess AI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Chess AI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Training & evaluation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Antares-scorpiii/Chess-AI-model" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../models/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Models
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Training & evaluation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../results/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Results
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../browser/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  In the browser
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../encoding/" class="md-tabs__link">
+          
+  
+  
+  Appendix
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Chess AI" class="md-nav__button md-logo" aria-label="Chess AI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Chess AI
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Antares-scorpiii/Chess-AI-model" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training & evaluation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training & evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data and split
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overfitting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overfitting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#behavioral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        behavioral
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="behavioral">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problems-along-the-way" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems along the way
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finetuning-maia-and-maia3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finetuning maia and maia3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Finetuning maia and maia3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        maia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maia3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        maia3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    In the browser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../encoding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encodings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#data-and-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data and split
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overfitting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overfitting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#behavioral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        behavioral
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="behavioral">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problems-along-the-way" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems along the way
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finetuning-maia-and-maia3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finetuning maia and maia3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Finetuning maia and maia3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#maia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        maia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maia3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        maia3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="training-evaluation">Training &amp; evaluation</h1>
+<p>3,420 games is a small dataset, and small data makes it easy to fool yourself. Most of the work went into making the
+numbers trustworthy before trying to improve them.</p>
+<h2 id="data-and-split">Data and split</h2>
+<p><code>demo/games.pgn</code> holds my rapid and blitz games from Lichess: 118,278 positions where I was the one to move. All three
+models use exactly these positions and this split:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Games</th>
+<th>Positions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train</td>
+<td>2,736</td>
+<td>94,825</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>342</td>
+<td>11,231</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>342</td>
+<td>12,222</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Split by game, not by position.</strong> Positions from one game share an opening and a structure. Split by position, and
+  near-copies land on both sides, so the score measures memory.</li>
+<li><strong>Mirrored copies only in training.</strong> Validation and test hold real positions only.</li>
+<li><strong>Validation decides, test reports.</strong> Early stopping, hyperparameters and the final pick use validation. Test is read
+  once per run, after the fact.</li>
+<li><strong>Ties go to the lower loss.</strong> Runs within 0.5 pt of the best validation top-1 count as tied, and the lowest validation
+  loss wins. This rule was added after the first behavioral round, when the top two runs ended up 0.1 pt apart.</li>
+</ul>
+<p>The old deployed model had been trained on a random position-level split. On the new test games it scores 50.7%, a
+number it only reaches because it trained on most of them. That gap is why the split matters.</p>
+<h2 id="metrics">Metrics</h2>
+<p>Each model scores every move in its move list, and none of them knows the rules: untouched maia3's highest score is
+an illegal move in 49% of test positions. The site always plays the best <em>legal</em> move, so every metric is computed
+the same way, after removing illegal moves.</p>
+<p>The headline number is <strong>top-1</strong>, how often the model's first choice is the move I played. <strong>Top-5</strong> asks whether
+my move was among its five best, which separates "close" from "nowhere near". The <strong>loss</strong> is cross-entropy over the
+legal moves; it rewards putting probability on my move even when it isn't the first choice, so it breaks ties
+between runs with the same top-1. The results page also lists precision, recall and F1 per move, averaged equally
+over moves (macro) or by how often each move occurs (weighted), and <code>experiments/summary.csv</code> keeps the raw versions
+computed before illegal moves are removed.</p>
+<p><strong>Is a difference real?</strong> About 342 test games, with positions inside a game strongly correlated, so the effective
+sample is much smaller than 12k. Confidence intervals come from a game-level bootstrap (ISLP ch. 5.2: resample test
+games with replacement, recompute, take the 2.5th–97.5th percentiles). A difference is claimed only when its paired
+interval excludes zero. Generated by <code>scripts/bootstrap.py</code>:</p>
+<p>Test top-1 with 95% intervals from 2,000 game-level bootstrap resamples (342 games, 12,222 positions):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Run</th>
+<th>Test top-1</th>
+<th>95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>behavioral (best)</td>
+<td><code>b03-lr1e-3</code></td>
+<td>37.0%</td>
+<td>35.9% – 38.2%</td>
+</tr>
+<tr>
+<td>maia (best)</td>
+<td><code>maia-ft-lr3e-5-3ep</code></td>
+<td>55.5%</td>
+<td>54.4% – 56.6%</td>
+</tr>
+<tr>
+<td>maia (pretrained)</td>
+<td><code>maia-base-1200</code></td>
+<td>52.0%</td>
+<td>50.9% – 53.1%</td>
+</tr>
+<tr>
+<td>maia3 (best)</td>
+<td><code>maia3-ft-lr3e-5-3ep</code></td>
+<td>58.5%</td>
+<td>57.3% – 59.5%</td>
+</tr>
+<tr>
+<td>maia3 (pretrained)</td>
+<td><code>maia3-base</code></td>
+<td>55.6%</td>
+<td>54.5% – 56.7%</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Difference (paired)</th>
+<th>Δ top-1</th>
+<th>95% interval</th>
+<th>Real?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>behavioral (best) − maia (best)</td>
+<td>-18.5 pt</td>
+<td>-19.5 to -17.5 pt</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>behavioral (best) − maia (pretrained)</td>
+<td>-15.0 pt</td>
+<td>-16.2 to -13.9 pt</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>behavioral (best) − maia3 (best)</td>
+<td>-21.4 pt</td>
+<td>-22.6 to -20.3 pt</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>behavioral (best) − maia3 (pretrained)</td>
+<td>-18.6 pt</td>
+<td>-19.7 to -17.4 pt</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>maia (best) − maia (pretrained)</td>
+<td>+3.5 pt</td>
+<td>+2.8 to +4.2 pt</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>maia (best) − maia3 (best)</td>
+<td>-2.9 pt</td>
+<td>-3.8 to -2.2 pt</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>maia (best) − maia3 (pretrained)</td>
+<td>-0.1 pt</td>
+<td>-0.8 to +0.7 pt</td>
+<td>no, within noise</td>
+</tr>
+<tr>
+<td>maia (pretrained) − maia3 (best)</td>
+<td>-6.4 pt</td>
+<td>-7.2 to -5.6 pt</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>maia (pretrained) − maia3 (pretrained)</td>
+<td>-3.6 pt</td>
+<td>-4.2 to -3.0 pt</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>maia3 (best) − maia3 (pretrained)</td>
+<td>+2.9 pt</td>
+<td>+2.2 to +3.6 pt</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="overfitting">Overfitting</h2>
+<p>Every model here can memorise ~95k positions. The guardrails:</p>
+<ol>
+<li>Game-level split, so validation measures unseen games.</li>
+<li>Early stopping on validation top-1; the best epoch is kept, not the last.</li>
+<li>Regularisation: weight decay and dropout (behavioral); low learning rates and short schedules (pretrained models).</li>
+<li>Every run logs train and validation per epoch, so the gap is visible.</li>
+<li>Test is never used to choose.</li>
+</ol>
+<p>They contain overfitting; they don't stop it. In the behavioral runs, training accuracy keeps climbing long after
+validation flattens (per-epoch accuracy here is over all moves, so it sits 2–3 points below the legal-move numbers
+in the tables):</p>
+<p><img alt="behavioral learning curves" src="../assets/graph-curves-behavioral.svg" /></p>
+<h2 id="behavioral">behavioral</h2>
+<p>Eight runs varying learning rate, dropout, width, depth and batch size around a 64-channel, 4-block baseline,
+then one follow-up:</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Change</th>
+<th>Val top-1</th>
+<th>Test top-1</th>
+<th>Test top-5</th>
+<th>Best / last epoch</th>
+<th>Train − val at last epoch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>b01-baseline</td>
+<td>baseline: 64 ch, 4 blocks, lr 1e-4, dropout 0.15, batch 128</td>
+<td>32.9%</td>
+<td>34.7%</td>
+<td>67.6%</td>
+<td>29 / 30</td>
+<td>+16.0 pt</td>
+</tr>
+<tr>
+<td>b02-lr3e-4</td>
+<td>lr 3e-4</td>
+<td>34.9%</td>
+<td>35.7%</td>
+<td>68.8%</td>
+<td>23 / 28</td>
+<td>+18.6 pt</td>
+</tr>
+<tr>
+<td>b03-lr1e-3</td>
+<td>lr 1e-3</td>
+<td>35.0%</td>
+<td>37.0%</td>
+<td>69.7%</td>
+<td>30 / 30</td>
+<td>+10.2 pt</td>
+</tr>
+<tr>
+<td>b04-dropout0.3</td>
+<td>dropout 0.3</td>
+<td>32.5%</td>
+<td>34.4%</td>
+<td>66.5%</td>
+<td>27 / 30</td>
+<td>+12.3 pt</td>
+</tr>
+<tr>
+<td>b05-128ch</td>
+<td>128 channels</td>
+<td>32.8%</td>
+<td>34.7%</td>
+<td>67.0%</td>
+<td>14 / 19</td>
+<td>+21.4 pt</td>
+</tr>
+<tr>
+<td>b06-6blocks</td>
+<td>6 blocks</td>
+<td>32.1%</td>
+<td>33.8%</td>
+<td>66.3%</td>
+<td>23 / 28</td>
+<td>+20.2 pt</td>
+</tr>
+<tr>
+<td>b07-bs256-lr3e-4</td>
+<td>batch 256, lr 3e-4</td>
+<td>34.1%</td>
+<td>36.0%</td>
+<td>69.0%</td>
+<td>27 / 30</td>
+<td>+24.6 pt</td>
+</tr>
+<tr>
+<td>b08-128ch-6blocks-lr3e-4</td>
+<td>128 ch, 6 blocks, lr 3e-4</td>
+<td>35.1%</td>
+<td>36.3%</td>
+<td>68.6%</td>
+<td>20 / 25</td>
+<td>+22.9 pt</td>
+</tr>
+<tr>
+<td>b09-lr1e-3-60ep</td>
+<td>lr 1e-3, up to 60 epochs</td>
+<td>31.6%</td>
+<td>32.6%</td>
+<td>65.4%</td>
+<td>20 / 25</td>
+<td>+4.2 pt</td>
+</tr>
+</tbody>
+</table>
+<p>What happened: faster learning rates won, and more capacity didn't. Width (128 channels) and depth (6 blocks)
+peaked earlier and overfit; extra capacity doesn't help when the data is the bottleneck. Dropout 0.3 cost accuracy.
+b08 and b03 are tied on validation (35.1% vs 35.0%), and b03 wins on validation loss (2.50 vs 2.67) with half the
+parameters. <strong>b03 ships: 37.0% on test.</strong></p>
+<p><img alt="every behavioral run" src="../assets/graph-runs-behavioral.svg" /></p>
+<p>b09 was the obvious follow-up: b03's best epoch was its last, so give it 60. It came out <em>worse</em> (32.6%). With a
+60-epoch cosine schedule the learning rate is still about two-thirds of its peak at epoch 25; validation stalled at that
+high rate, and early stopping (patience 5) ended the run before the annealing phase where b03 made its gains.
+Early stopping and a long decay schedule work against each other.</p>
+<h3 id="problems-along-the-way">Problems along the way</h3>
+<p><strong>The split leaked.</strong> This is the one described at the top of the page: the old model was tested on positions from
+games it had trained on, so its 50.7% measured memory. Splitting by game fixed it, and the mirrored training copies
+now exist only in the training split, so a mirrored test position can't sneak into training either.</p>
+<p><strong>The GPU sat idle.</strong> The first sweep took 210 seconds per epoch, and the GPU used 1.2 of its 6 GB while barely
+working. The data loader read one position at a time from disk and assembled batches in Python, so the GPU spent
+most of each epoch waiting. The whole dataset is small enough to fit in GPU memory (about half a gigabyte for the
+behavioral model), so it is now loaded once, shuffled there, and batches are slices of it. An epoch dropped to
+about 10 seconds.</p>
+<p><strong>The GPU was capped at 20 W.</strong> Even after that, training was slower than this card should manage. The laptop was
+holding an 80 W GPU at about 18 W and low clocks, a power setting rather than anything in the code. With it fixed,
+the card runs at about 79 W and 1.8 GHz.</p>
+<p><strong>The site fed the model an empty clock.</strong> The behavioral model is trained with one extra input: how much of my time
+is left. The browser code filled that input with 0, so in every game on the site the model believed it was out of
+time, a situation it had barely seen in training. The site now passes the real fraction of time left, and the
+browser parity check covers this input like the others.</p>
+<p><strong>Earlier results were unrecoverable.</strong> The first version of the project logged every run to an MLflow database,
+and that database was gone, so none of the numbers in the old README could be traced back to a run. Every run now
+writes its settings, per-epoch history and final metrics as plain files under <code>experiments/runs/</code>, committed with
+the code, and MLflow was removed.</p>
+<p><strong>Resources.</strong> One laptop GPU (GTX 1660 Ti, 6 GB). About 12 s per epoch for the baseline and 5–15 minutes per run;
+the first 8 runs took 68 minutes, all 9 about 73.</p>
+<h2 id="finetuning-maia-and-maia3">Finetuning maia and maia3</h2>
+<p>The goal is to move a model of "a typical player at my rating (~1290)" toward "this player" without erasing what it knows. Both
+models use the same loop, so differences come from the model:</p>
+<ul>
+<li>Cross-entropy on my move; early stopping on validation legal top-1; best epoch kept.</li>
+<li>If no epoch beats the untouched model on validation, the untouched model is kept. Finetuning is allowed to lose.</li>
+<li>AdamW, one-cycle schedule (<a href="https://arxiv.org/abs/1708.07120">Smith &amp; Topin</a>), gradient clipping. maia3 in fp16.</li>
+</ul>
+<p>Four settings matter most when finetuning on little data. The <strong>learning rate</strong> comes first: too high and the
+first epoch wrecks what the pretrained model knew, too low and nothing changes (Huyen, <em>AI Engineering</em>, ch. 7).
+The <strong>number of epochs</strong> should be small for a few thousand games, stopping once validation loss rises while
+training loss keeps falling (same chapter). <strong>Freezing the lower layers</strong>, which hold general board features,
+leaves the model less room to memorise (Géron, <em>Hands-On ML</em>, ch. 11). <strong>Low-rank adapters</strong>
+(<a href="https://arxiv.org/abs/2106.09685">LoRA</a>) train a small set of extra weights instead of the whole model and often
+match full finetuning with less overfitting.</p>
+<p>Learning rate, schedule length and weight decay were tried. Freezing and adapters were planned for maia3 and cut
+for time; they're the next things to try.</p>
+<h3 id="maia">maia</h3>
+<p>Starts from band 1200, the best untouched band on validation. Two rounds, about 7 minutes of GPU time in total:</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Change</th>
+<th>Val top-1</th>
+<th>Test top-1</th>
+<th>Test top-5</th>
+<th>Best / last epoch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>maia-base-1200</td>
+<td>no finetuning</td>
+<td>50.9%</td>
+<td>52.0%</td>
+<td>86.9%</td>
+<td>–</td>
+</tr>
+<tr>
+<td>maia-ft-lr1e-5</td>
+<td>lr 1e-5, up to 20 epochs</td>
+<td>53.3%</td>
+<td>54.8%</td>
+<td>89.7%</td>
+<td>2 / 5</td>
+</tr>
+<tr>
+<td>maia-ft-lr3e-5</td>
+<td>lr 3e-5</td>
+<td>53.2%</td>
+<td>55.1%</td>
+<td>90.2%</td>
+<td>2 / 5</td>
+</tr>
+<tr>
+<td>maia-ft-lr1e-4</td>
+<td>lr 1e-4</td>
+<td>52.8%</td>
+<td>54.7%</td>
+<td>90.1%</td>
+<td>2 / 5</td>
+</tr>
+<tr>
+<td>maia-ft-lr3e-4</td>
+<td>lr 3e-4</td>
+<td>50.9%</td>
+<td>52.0%</td>
+<td>86.9%</td>
+<td>0 / 3 (never beat the base)</td>
+</tr>
+<tr>
+<td>maia-ft-lr1e-5-3ep</td>
+<td>round 2: lr 1e-5, 3-epoch schedule</td>
+<td>53.2%</td>
+<td>54.8%</td>
+<td>89.7%</td>
+<td>2 / 3</td>
+</tr>
+<tr>
+<td><strong>maia-ft-lr3e-5-3ep</strong></td>
+<td><strong>lr 3e-5, 3-epoch schedule</strong></td>
+<td><strong>53.6%</strong></td>
+<td><strong>55.5%</strong></td>
+<td><strong>90.2%</strong></td>
+<td>3 / 3</td>
+</tr>
+<tr>
+<td>maia-ft-lr3e-5-3ep-wd0.1</td>
+<td>same, weight decay 0.1</td>
+<td>53.6%</td>
+<td>55.4%</td>
+<td>90.2%</td>
+<td>3 / 3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Round 1</strong> bracketed the learning rate. Every run peaked at epoch 2 and then got worse on validation while
+  training accuracy kept rising: memorisation. Most of the gain came while the learning rate was still warming up.
+  lr 3e-4 damaged the weights in the first epoch and never recovered, so that run kept the untouched model, the
+  "finetuning is allowed to lose" rule doing its job.</li>
+<li><strong>Round 2</strong> used a schedule short enough to warm up, peak and anneal inside 3 epochs, before memorising starts.
+  lr 3e-5 won. Ten times the weight decay changed nothing measurable.</li>
+<li><strong>Result: +3.5 points on test (52.0% → 55.5%), +3.4 on top-5.</strong> The bootstrap puts the gain between +2.8 and
+  +4.2 points, so it is real.</li>
+</ul>
+<p><img alt="every maia run" src="../assets/graph-runs-maia.svg" /></p>
+<p><img alt="maia finetuning curves" src="../assets/graph-curves-maia.svg" /></p>
+<h3 id="maia3">maia3</h3>
+<p>maia3 starts from CSSLab's 23M release with my real ratings as input, and uses the schedule that worked for maia:
+three epochs of one-cycle, AdamW, batch 128, fp16. An epoch takes about 25 minutes on this GPU, so the plan was cut
+from four runs to two (learning rates 1e-5 and 3e-5); lr 1e-4 and a run with the lower four blocks frozen were left
+out.</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Change</th>
+<th>Val top-1</th>
+<th>Test top-1</th>
+<th>Test top-5</th>
+<th>Best / last epoch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>maia3-base</td>
+<td>no finetuning, my real ratings</td>
+<td>54.2%</td>
+<td>55.6%</td>
+<td>90.4%</td>
+<td>–</td>
+</tr>
+<tr>
+<td>maia3-base-rating1500</td>
+<td>no finetuning, both ratings set to 1500</td>
+<td>53.5%</td>
+<td>55.2%</td>
+<td>90.0%</td>
+<td>–</td>
+</tr>
+<tr>
+<td>maia3-ft-lr1e-5-3ep</td>
+<td>lr 1e-5, 3-epoch schedule</td>
+<td>56.5%</td>
+<td>58.6%</td>
+<td>91.7%</td>
+<td>3 / 3</td>
+</tr>
+<tr>
+<td><strong>maia3-ft-lr3e-5-3ep</strong></td>
+<td><strong>lr 3e-5, 3-epoch schedule</strong></td>
+<td><strong>56.4%</strong></td>
+<td><strong>58.5%</strong></td>
+<td><strong>91.8%</strong></td>
+<td>1 / 3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Both finetunes beat the untouched model</strong> by about 2.3 points on validation and 3 on test.</li>
+<li><strong>The two learning rates tied.</strong> They are 0.1 points apart on validation, inside the 0.5-point tie margin, so the
+  lower validation loss decides: lr 3e-5 (1.381 against 1.398) ships. Its test score is 0.1 points lower, which is
+  noise, and test is never used to choose.</li>
+<li><strong>lr 3e-5 shows the overfitting pattern again.</strong> It peaked after the first epoch; over the next two, training
+  accuracy rose from 55% to 65% while validation slipped. lr 1e-5 improved slowly through all three epochs. Early
+  stopping keeps the best epoch either way.</li>
+<li><strong>Result: +2.9 points on test (55.6% → 58.5%), +1.4 on top-5.</strong> The bootstrap puts the gain between +2.2 and
+  +3.6 points. Finetuned maia (55.5%) only reaches where untouched maia3 starts; the two are within noise of each
+  other.</li>
+</ul>
+<p><img alt="every maia3 run" src="../assets/graph-runs-maia3.svg" /></p>
+<p><img alt="maia3 finetuning curves" src="../assets/graph-curves-maia3.svg" /></p>
+<h2 id="reproduce">Reproduce</h2>
+<p>Every number on these pages comes from the run records in <code>experiments/runs/</code>. The commands to regenerate them, or
+to train on your own games, are in <a href="https://github.com/Antares-scorpiii/Chess-AI-model/blob/master/SETUP.md">SETUP.md</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
