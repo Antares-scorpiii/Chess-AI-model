@@ -21,9 +21,9 @@ def prepare_maia_data(input_pgn, output_dir, username=None, max_games=None):
                 
             player_color = None
             if username:
-                if game.headers.get("White") == username:
+                if game.headers.get("White", "").lower() == username.lower():
                     player_color = chess.WHITE
-                elif game.headers.get("Black") == username:
+                elif game.headers.get("Black", "").lower() == username.lower():
                     player_color = chess.BLACK
                 else:
                     continue

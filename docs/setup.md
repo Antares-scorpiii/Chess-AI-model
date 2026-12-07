@@ -2,49 +2,61 @@
 
 ## Prerequisites
 
-- Python 3.13 (exactly — the project pins to `>=3.13, <=3.14`)
+- Python 3.13 (the project pins `>=3.13, <=3.14`)
 - [uv](https://docs.astral.sh/uv/) for dependency management
-- A Lichess account with some game history
+- git (to clone the `maia-chess` dependency)
+- A Lichess account with some rapid or blitz games
+- Optional: a `stockfish` binary, for `make behav-evaluate`
 
 ## Clone and install
 
 ```bash
-git clone <repo-url>
-cd chess-ai
+git clone https://github.com/Antares-scorpiii/Chess-AI-model.git
+cd Chess-AI-model
 uv sync
 ```
 
-`uv sync` reads `pyproject.toml` and installs everything into `.venv`. This includes PyTorch, TensorFlow (needed to load Maia's protobuf weights), ONNX Runtime, MLflow, and the frontend tooling.
+`uv sync` reads `pyproject.toml` and installs everything into `.venv`. This includes PyTorch, ONNX Runtime, MLflow, MkDocs, and TensorFlow plus the plotting libraries that the `maia-chess` backend imports.
 
 ## Config
 
-The project is driven by a single `config.yaml`. It is gitignored because it contains your username. Create it by copying the example:
+The project is driven by a single `config.yaml`, created from the committed template (any `make` target also creates it if it is missing):
+
+```bash
+cp config.example.yaml config.yaml
+```
+
+Out of the box the config trains on **demo data**: `demo/games.pgn`, a snapshot of my 3,424 Lichess games, from which the models on the live site were trained (`username: "JarJarAmidala"`, `ELO: 1300`). Running the pipelines unchanged reproduces those models.
+
+### Training on your own games
+
+Edit three lines in `config.yaml`:
 
 ```yaml
 username: "your_lichess_username"
-ELO: 1100                          # 1100, 1200, or 1300 — which Maia checkpoint to finetune from
-
-dataset_path: "data/dataset.h5"
-batch_size: 128
-channels: 64
-num_res_blocks: 4
-dropout: 0.15
-weight_decay: 0.0005
-lr_scheduler: "cosine"
-lr: 0.0001
-epochs: 30
-finetune_epochs: 20
-finetune_lr: 0.00001
-finetune_batch_size: 128
-use_value_head: false
-
 pgn_path: "data/games.pgn"
-onnx_output_path: "static/behavioral_model/model.onnx"
-quantized_output_path: "static/behavioral_model/model_quantized.onnx"
-checkpoint_path: "checkpoints/best_model.pt"
+ELO: 1100        # 1100–1900 in steps of 100: the Maia checkpoint closest to your rating
 ```
 
-The `ELO` field controls which Maia base checkpoint gets downloaded and used for finetuning. Available options are `1100`, `1200`, and `1300`. Pick the one closest to your actual Lichess rating.
+Then fetch your games before running the pipelines:
+
+```bash
+make download    # your rapid/blitz games (up to 20,000) from the Lichess API → data/games.pgn
+```
+
+`make download` refuses to run while `pgn_path` still points at the demo games, so the demo file can't be overwritten by accident.
+
+### Other settings
+
+| Key | Default | Used by |
+|---|---|---|
+| `seed` | 42 | train/val split for both models |
+| `channels`, `num_res_blocks`, `dropout`, `use_value_head` | 64, 4, 0.15, false | ChessNet architecture |
+| `batch_size`, `lr`, `lr_scheduler`, `weight_decay`, `epochs` | 128, 1e-4, cosine, 5e-4, 30 | behavioral training |
+| `finetune_epochs`, `finetune_lr`, `finetune_batch_size` | 20, 1e-5, 128 | Maia finetuning |
+| `dataset_path`, `checkpoint_path`, `onnx_output_path`, `quantized_output_path` | `data/…`, `checkpoints/…`, `static/behavioral_model/…` | behavioral file paths |
+
+The `ELO` field selects the base checkpoint at `external/maia-chess/move_prediction/model_files/<ELO>/`.
 
 ## Running the full pipelines
 
@@ -54,16 +66,15 @@ The `ELO` field controls which Maia base checkpoint gets downloaded and used for
 make behav-all
 ```
 
-This runs: download → dataset → train → evaluate → export → quantize.
+This runs: dataset → train → evaluate → export → quantize, on the PGN at `pgn_path`.
 
 Or step by step:
 
 ```bash
-make behav-download    # fetches your PGN from the Lichess API
-make behav-dataset     # parses PGN, encodes positions as 19-plane tensors, saves to HDF5
+make behav-dataset     # parses PGN, encodes your positions as 19-plane tensors (+ left-right flips), saves to HDF5
 make behav-train       # trains ChessNet, logs metrics to MLflow
-make behav-evaluate    # runs evaluation on held-out positions
-make behav-export      # exports to ONNX
+make behav-evaluate    # Stockfish (depth 15) centipawn loss of the model's moves vs yours, on 200 positions
+make behav-export      # exports to ONNX (opset 17)
 make behav-quantize    # quantizes to INT8 (MatMul/Gemm only)
 ```
 
@@ -76,11 +87,11 @@ make maia-all
 Or step by step:
 
 ```bash
-make maia-download     # downloads the Maia .pb.gz checkpoint from the CSSLab release
-make maia-dataset      # converts your PGN into Lc0-format numpy arrays
+make maia-download     # clones CSSLab/maia-chess into external/ (checkpoints + Lc0 policy tables)
+make maia-dataset      # converts your moves in the PGN into Lc0-format numpy arrays
 make maia-finetune     # runs finetuning, logs to MLflow
-make maia-evaluate     # compares finetuned vs base Maia on your games
-make maia-export       # exports to ONNX using TorchScript exporter (opset 17)
+make maia-evaluate     # move-match rate on your moves (first 100 games): base vs finetuned Maia
+make maia-export       # exports to ONNX using the legacy TorchScript exporter (opset 17)
 make maia-quantize     # quantizes to INT8 (MatMul/Gemm only)
 ```
 
@@ -90,7 +101,7 @@ make maia-quantize     # quantizes to INT8 (MatMul/Gemm only)
 make serve
 ```
 
-Opens at `http://localhost:8080`. The page loads whichever model is in `static/model_config.json` first, then you can toggle in the UI.
+Opens at `http://localhost:8080`. The page loads whichever model `static/model_config.json` points to (Maia by default), then you can toggle in the UI. `uv run python scripts/set_model.py behavior|maia` changes the default.
 
 ## Viewing training metrics
 
@@ -104,4 +115,10 @@ Opens at `http://localhost:5000`. Go to the relevant experiment (`chess-behavior
 
 ## External dependency: maia-chess
 
-The Maia finetuning pipeline depends on the [maia-chess](https://github.com/CSSLab/maia-chess) repository for the policy index and Lc0 policy map. It needs to live at `external/maia-chess/`. The `make maia-download` target handles this.
+The Maia finetuning pipeline depends on the [maia-chess](https://github.com/CSSLab/maia-chess) repository for the policy index and Lc0 policy map. It needs to live at `external/maia-chess/`. `make maia-download` clones it there; the repository also contains the pretrained checkpoints, so nothing else needs downloading.
+
+## Documentation
+
+```bash
+make docs    # serves these docs at http://localhost:8000
+```

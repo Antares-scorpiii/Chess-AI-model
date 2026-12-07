@@ -10,7 +10,7 @@ def quantize_model(config: dict, op_types=None):
     prep_path = input_path.replace(".onnx", "_prep.onnx")
 
     if not os.path.exists(input_path):
-        print(f"ONNX model not found at {input_path}. Please run 'make export' first.")
+        print(f"ONNX model not found at {input_path}. Please run 'make behav-export' or 'make maia-export' first.")
         return
 
     print("Running ONNX pre-processing...")

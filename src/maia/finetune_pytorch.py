@@ -21,6 +21,7 @@ def finetune(weights_path, data_path, output_path, epochs=3, batch_size=512, lr=
             epochs = config.get('finetune_epochs', epochs)
             lr = config.get('finetune_lr', lr)
             batch_size = config.get('finetune_batch_size', batch_size)
+            torch.manual_seed(config.get('seed', 42))
             print(f"Loaded config from {config_path}: Epochs={epochs}, LR={lr}, BatchSize={batch_size}")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

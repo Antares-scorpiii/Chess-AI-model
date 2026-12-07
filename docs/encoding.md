@@ -40,7 +40,7 @@ Planes 6-11:  Opponent pieces
 Plane 12:     Repetition count
 ```
 
-With 8 timesteps: `8 × 13 = 104 planes`. In this project, only the current position is filled (planes 0-12). Planes 13-103 stay zero because we don't track game history.
+With 8 timesteps: `8 × 13 = 104 planes`. In this project, only the current position is filled (planes 0-12). Planes 13-103 stay zero because we don't track game history. This deviates from Lc0 and costs base Maia a lot of accuracy; see [Known encoding gap](maia.md#known-encoding-gap).
 
 ### Metadata planes (104-111)
 
@@ -55,7 +55,7 @@ Plane 110:   (unused, stays 0)
 Plane 111:   All 1.0 (constant — Lc0 convention)
 ```
 
-Notably plane 12 is also all 1.0 (another Lc0 constant for current-position presence).
+This project also sets plane 12 to all 1.0. In Lc0, plane 12 is the repetition flag and should be 0 for a position that has not repeated. The Python and JS encoders agree with each other, so the finetuned model is self-consistent, but they do not match what base Maia was trained on.
 
 ### The perspective flip
 

@@ -46,8 +46,9 @@ def load_conv_block(torch_conv, torch_bn, proto_block, in_channels, out_channels
     if torch_bn:
         m = parse_layer(proto_block.bn_means, (out_channels,))
         if m is not None: torch_bn.running_mean.copy_(m)
+        # Despite the name, Lc0's bn_stddivs holds the variance, not the std dev
         v = parse_layer(proto_block.bn_stddivs, (out_channels,))
-        if v is not None: torch_bn.running_var.copy_(v**2)
+        if v is not None: torch_bn.running_var.copy_(v)
         g = parse_layer(proto_block.bn_gammas, (out_channels,))
         if g is not None: torch_bn.weight.data.copy_(g)
         b = parse_layer(proto_block.bn_betas, (out_channels,))
@@ -98,3 +99,21 @@ def load_maia_weights(model, pb_gz_path):
     if vfb2 is not None: model.value_fc2.bias.data.copy_(vfb2)
 
     return model
+
+
+if __name__ == "__main__":
+    # Self-check: a correctly loaded base Maia opens with a mainstream move and gives sane logits.
+    # Run: PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python uv run python -m src.core.model.maia_weights
+    import chess
+    from src.core.model.maia_arch import MaiaNet
+    from src.core.data.features import board_to_maia_tensor, get_maia_policy_index
+
+    model = MaiaNet().eval()
+    load_maia_weights(model, "external/maia-chess/move_prediction/model_files/1100/final_1100-40.pb.gz")
+    x = torch.from_numpy(board_to_maia_tensor(chess.Board())).unsqueeze(0)
+    with torch.no_grad():
+        policy, _ = model(x)
+    top = get_maia_policy_index()[policy.argmax().item()]
+    assert policy.std().item() < 100, f"logits exploded (std={policy.std().item():.0f})"
+    assert top in {"e2e4", "d2d4", "c2c4", "g1f3"}, f"unexpected opening move {top}"
+    print(f"ok: top move {top}")

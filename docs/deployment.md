@@ -15,12 +15,13 @@ torch.onnx.export(
     model, dummy_input, output_path,
     input_names=["board"],
     output_names=["policy_logits"],
-    dynamic_axes={"board": {0: "batch"}},
-    opset_version=17
+    opset_version=17,
+    do_constant_folding=True,
+    dynamo=False
 )
 ```
 
-The dummy input is `(1, 19, 8, 8)`. Dynamic axes on the batch dimension means the ONNX model accepts any batch size.
+The dummy input is `(1, 19, 8, 8)`. No dynamic axes are set, so the exported model takes a batch size of exactly 1. The browser only ever evaluates one position at a time. (The Maia export below does set a dynamic batch axis.)
 
 ## Maia model export
 
@@ -74,11 +75,14 @@ quantize_dynamic(
 )
 ```
 
-This avoids ConvInteger entirely. The tradeoff: the Conv layers (which hold most of the model's weights) stay in FP32. Size reduction is smaller than full INT8 quantization but the model actually works in the browser.
+This avoids ConvInteger entirely. The tradeoff: the Conv layers stay in FP32. Here that costs little, because the Conv layers hold only a small fraction of each file's bytes.
 
 Size results with this approach:
+
 - Behavioral: 17.2MB → 5.2MB (70% reduction)
 - Maia: 39.6MB → 11.7MB (71% reduction)
+
+Even though only fully-connected layers are quantized, the reduction is large for two reasons. In the behavioral model, the two Linear layers of the policy head hold about 4.2M of its roughly 4.5M parameters. In Maia, most of the file is the fixed 5120 × 1858 policy-map matrix, which feeds a MatMul.
 
 ### Pre-processing step
 

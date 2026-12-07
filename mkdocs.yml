@@ -1,6 +1,6 @@
 site_name: Chess AI
 site_description: A personal chess AI trained on your own Lichess games
-repo_url: https://github.com/your-username/chess-ai
+repo_url: https://github.com/Antares-scorpiii/Chess-AI-model
 
 theme:
   name: material

@@ -73,7 +73,7 @@ if __name__ == "__main__":
     try:
         iterator = parse_games(config["pgn_path"], config["username"])
     except FileNotFoundError:
-        print(f"Error: {config['pgn_path']} not found. Run 'make download' first.")
+        print(f"Error: {config['pgn_path']} not found. Run 'make behav-download' first.")
         sys.exit(1)
         
     count = 0

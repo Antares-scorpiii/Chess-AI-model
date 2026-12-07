@@ -58,7 +58,7 @@ The training loop logs `train_loss`, `val_loss`, `train_acc`, `val_acc`, and `to
 
 ## What the model learns (and doesn't)
 
-It learns opening tendencies — if you always play the Sicilian, it will too. It learns your tactical habits at a surface level. It doesn't learn anything about the clock, game phase transitions, or opponent-specific adjustments.
+It learns opening tendencies — if you always play the Sicilian, it will too. It learns your tactical habits at a surface level. It sees the clock only through plane 18 (your remaining time as a fraction of the starting time; the browser passes the AI's own clock ratio). It knows nothing about the opponent.
 
 The biggest limitation is data sparsity: most positions are unique. The model is essentially interpolating from the nearest positions it's seen. This works fine in the opening but degrades in complex middlegames and endgames where your game history has thin coverage.
 

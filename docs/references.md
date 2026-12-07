@@ -61,4 +61,4 @@ The 112-plane encoding is documented across a few places:
 - [lc0/src/chess/board.cc](https://github.com/LeelaChessZero/lc0/blob/master/src/chess/board.cc) — canonical implementation
 - The Maia paper's supplemental material has a clean description of exactly which planes they use
 
-The implementation in `src/core/data/features.py → board_to_maia_tensor()` was written to match this format exactly. The JavaScript version in `static/js/ai.js → _maiaBoard()` was written to match the Python implementation exactly. If they diverge, the model plays nonsense moves without throwing any errors.
+The implementation in `src/core/data/features.py → board_to_maia_tensor()` follows this format for the current position, with the deviations listed in [Known encoding gap](maia.md#known-encoding-gap). The JavaScript version in `static/js/ai.js → _maiaBoard()` was written to match the Python implementation exactly. If they diverge, the model plays nonsense moves without throwing any errors.

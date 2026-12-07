@@ -16,9 +16,10 @@ def train(config: dict):
         mlflow.set_tag("user", config.get("username", "unknown"))
         
         if not os.path.exists(config["dataset_path"]):
-            print(f"Dataset not found at {config['dataset_path']}. Please run 'make dataset' first.")
+            print(f"Dataset not found at {config['dataset_path']}. Please run 'make behav-dataset' first.")
             return
 
+        torch.manual_seed(config.get("seed", 42))
         dataset = ChessDataset(config["dataset_path"])
         val_size = int(0.1 * len(dataset))
         train_size = len(dataset) - val_size

@@ -1,15 +1,5 @@
 // ONNX Model Interface - Supports both behavioral and Maia models
  
-const PIECE_PLANES = {
-    'P': 0, 'N': 1, 'B': 2, 'R': 3, 'Q': 4, 'K': 5,
-    'p': 6, 'n': 7, 'b': 8, 'r': 9, 'q': 10, 'k': 11
-};
- 
-// Maia policy index mapping (1858 legal moves)
-// This is a subset - full map would be loaded from external file
-// For now we'll compute it on the fly
-const MAIA_MOVE_MAP = null; // Will be generated if needed
- 
 class AIEngine {
     constructor() {
         this.session = null;
@@ -109,13 +99,13 @@ class AIEngine {
         }
     }
  
-    boardToTensor(chess) {
+    boardToTensor(chess, clockRatio = 1.0) {
         return this.encoding === 'maia_policy_1858'
             ? this._maiaBoard(chess)
-            : this._behavioralBoard(chess);
+            : this._behavioralBoard(chess, clockRatio);
     }
 
-    _behavioralBoard(chess) {
+    _behavioralBoard(chess, clockRatio = 1.0) {
         // Matches board_to_tensor() in src/core/data/features.py
         const tensor = new Float32Array(19 * 8 * 8);
         const board = chess.board();
@@ -138,6 +128,7 @@ class AIEngine {
         if (castling.includes('q')) tensor.fill(1.0, 15 * 64, 16 * 64);
         tensor.fill(chess.turn() === 'w' ? 1.0 : 0.0, 16 * 64, 17 * 64);
         tensor.fill(parseInt(parts[4]) / 100, 17 * 64, 18 * 64);
+        tensor.fill(Math.min(1.0, clockRatio), 18 * 64, 19 * 64);  // clock ratio, as in parse.py
         return tensor;
     }
 
@@ -222,10 +213,10 @@ class AIEngine {
         return -1;
     }
  
-    async predict(chess) {
+    async predict(chess, clockRatio = 1.0) {
         if (!this.isReady) return null;
  
-        const inputData = this.boardToTensor(chess);
+        const inputData = this.boardToTensor(chess, clockRatio);
         const isMaia = this.encoding === 'maia_policy_1858';
         const shape = isMaia ? [1, 112, 8, 8] : [1, 19, 8, 8];
         const inputTensor = new ort.Tensor('float32', inputData, shape);

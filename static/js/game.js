@@ -152,7 +152,8 @@ class ChessGame {
 
     getClockRatio() {
         if (this.maxTime === 0) return 1.0;
-        return this.chess.turn() === 'b' ? this.timeBlack / this.maxTime : 1.0;
+        // Clock ratio of the side to move (the AI, when called from playAI)
+        return (this.chess.turn() === 'b' ? this.timeBlack : this.timeWhite) / this.maxTime;
     }
 
     getTimes() {
