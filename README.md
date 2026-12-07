@@ -120,3 +120,7 @@ Covers the board encodings, both architectures, export and quantization decision
 - [Maia Chess](https://github.com/CSSLab/maia-chess) (McIlroy-Young et al., KDD 2020) for the pretrained weights and Lc0 policy tables
 - [Chessground](https://github.com/lichess-org/chessground) and [chess.js](https://github.com/jhlywa/chess.js) for the board and game logic
 - [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) for in-browser inference
+
+## License
+
+[GPL-3.0](LICENSE), matching Maia Chess and Chessground, which this project builds on.
