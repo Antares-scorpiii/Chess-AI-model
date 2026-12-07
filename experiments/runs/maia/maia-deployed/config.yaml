@@ -1,0 +1,7 @@
+username: JarJarAmidala
+pgn_path: demo/games.pgn
+checkpoint: archive-files/old-deployed/maia_1300_finetuned.pt
+ELO: 1300
+encoding: legacy
+note: Deployed before the game-level split; trained on most of these test games, so
+  optimistic.

@@ -3,15 +3,18 @@ import chess.pgn
 import io
 from typing import Iterator, Tuple
 
-def parse_games(pgn_path: str, your_username: str) -> Iterator[Tuple[chess.Board, chess.Move, float, str]]:
+def parse_games(pgn_path: str, your_username: str) -> Iterator[Tuple[chess.Board, chess.Move, float, str, int]]:
     """
-    Yields (board_state, move_played, seconds_left, result) for each position in your games.
+    Yields (board_state, move_played, clock_ratio, result, game_idx) for each position in your games.
+    game_idx counts games in PGN order and is used to split train/val/test by game.
     """
+    game_idx = -1
     with open(pgn_path) as f:
         while True:
             game = chess.pgn.read_game(f)
             if game is None:
                 break
+            game_idx += 1
             
             white = game.headers.get("White", "").lower()
             black = game.headers.get("Black", "").lower()
@@ -45,7 +48,7 @@ def parse_games(pgn_path: str, your_username: str) -> Iterator[Tuple[chess.Board
                     else:
                         clock_ratio = min(1.0, clock / initial_seconds)
                     
-                    yield board.copy(), move, clock_ratio, result
+                    yield board.copy(), move, clock_ratio, result, game_idx
                 
                 board.push(move)
                 node = next_node

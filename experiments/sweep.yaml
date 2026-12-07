@@ -1,0 +1,56 @@
+# Hyperparameter sweep. Each entry overrides config.yaml for one run.
+# Run: make sweep   (skips runs already recorded for the same games: username + pgn_path)
+# Selection: best val_legal_top1_acc per model; test metrics are reported, never used to choose.
+
+behavioral:
+  - {run_name: b01-baseline}
+  - {run_name: b02-lr3e-4, lr: 0.0003}
+  - {run_name: b03-lr1e-3, lr: 0.001}
+  - {run_name: b04-dropout0.3, dropout: 0.3}
+  - {run_name: b05-128ch, channels: 128}
+  - {run_name: b06-6blocks, num_res_blocks: 6}
+  - {run_name: b07-bs256-lr3e-4, batch_size: 256, lr: 0.0003}
+  - {run_name: b08-128ch-6blocks-lr3e-4, channels: 128, num_res_blocks: 6, lr: 0.0003}
+  # Round 2. b03 (lr 1e-3) was the best run and still improving at its last epoch (best epoch = 30 = max),
+  # so it was cut short, not converged. Same config with room to run; early stopping still decides.
+  - {run_name: b09-lr1e-3-60ep, lr: 0.001, epochs: 60}
+
+# maia (Lc0 SE-ResNet, per-rating checkpoints). Baselines first: every base checkpoint, no finetuning, Lc0-correct input encoding.
+# The finetune runs are added after the baselines pick a starting rating.
+maia:
+  - {run_name: maia-base-1100, ELO: 1100, finetune_epochs: 0}
+  - {run_name: maia-base-1200, ELO: 1200, finetune_epochs: 0}
+  - {run_name: maia-base-1300, ELO: 1300, finetune_epochs: 0}
+  - {run_name: maia-base-1400, ELO: 1400, finetune_epochs: 0}
+  - {run_name: maia-base-1500, ELO: 1500, finetune_epochs: 0}
+  - {run_name: maia-base-1600, ELO: 1600, finetune_epochs: 0}
+  - {run_name: maia-base-1700, ELO: 1700, finetune_epochs: 0}
+  - {run_name: maia-base-1800, ELO: 1800, finetune_epochs: 0}
+  - {run_name: maia-base-1900, ELO: 1900, finetune_epochs: 0}
+  # Finetuning round 1, from the best band on validation (ELO: best; on the demo games that is 1200). Learning rate first: too high wrecks the
+  # pretrained weights, too low changes nothing (Huyen, AI Engineering ch. 7). AdamW + one-cycle, weight decay 0.01,
+  # batch 128, up to 20 epochs, early stopping on validation legal top-1 (patience 3).
+  - {run_name: maia-ft-lr1e-5, ELO: best, finetune_lr: 0.00001, finetune_epochs: 20}
+  - {run_name: maia-ft-lr3e-5, ELO: best, finetune_lr: 0.00003, finetune_epochs: 20}
+  - {run_name: maia-ft-lr1e-4, ELO: best, finetune_lr: 0.0001, finetune_epochs: 20}
+  - {run_name: maia-ft-lr3e-4, ELO: best, finetune_lr: 0.0003, finetune_epochs: 20}
+  # Round 2. Round 1 peaked at epoch 2 in every run: most of the gain came during the warm-up, then at full lr train
+  # accuracy kept rising while validation fell (memorising). lr 3e-4 hurt from epoch 1. So: a 3-epoch schedule that
+  # peaks and anneals before memorising starts, and one run with 10x the weight decay.
+  - {run_name: maia-ft-lr1e-5-3ep, ELO: best, finetune_lr: 0.00001, finetune_epochs: 3}
+  - {run_name: maia-ft-lr3e-5-3ep, ELO: best, finetune_lr: 0.00003, finetune_epochs: 3}
+  - {run_name: maia-ft-lr3e-5-3ep-wd0.1, ELO: best, finetune_lr: 0.00003, finetune_epochs: 3, finetune_weight_decay: 0.1}
+
+# maia3 (CSSLab transformer, takes both ratings as input). Baseline: no finetuning, my real ratings from the PGN headers.
+# maia3-base-rating1500 is an ablation (both players rated 1500) to see whether the rating input matters.
+maia3:
+  - {run_name: maia3-base, maia3_size: maia3-23m, finetune_epochs: 0}
+  - {run_name: maia3-base-rating1500, maia3_size: maia3-23m, finetune_epochs: 0, elo_override: 1500}
+  # Finetuning round 1. Carries over maia's lesson: a short schedule (3 epochs of one-cycle) that peaks and anneals
+  # before memorising. Learning rate bracket 1e-5 / 3e-5 / 1e-4 (Huyen ch. 7: transformers usually finetune at
+  # 1e-5..5e-5; 1e-4 to see where damage starts), and 3e-5 with the lower 4 of 8 blocks frozen (Geron ch. 11:
+  # freeze reused layers first; 23M weights vs ~95k positions). AdamW, weight decay 0.01, batch 128, fp16.
+  - {run_name: maia3-ft-lr1e-5-3ep, maia3_size: maia3-23m, finetune_lr: 0.00001, finetune_epochs: 3}
+  - {run_name: maia3-ft-lr3e-5-3ep, maia3_size: maia3-23m, finetune_lr: 0.00003, finetune_epochs: 3}
+  # Cut for time (decided with you): ~25 min per epoch on the GTX 1660 Ti, ~80 min per run. Not run:
+  #   lr 1e-4 over 3 epochs; lr 3e-5 over 3 epochs with the lower 4 blocks frozen.

@@ -1,0 +1,14 @@
+{
+  "behavioral": {
+    "run": "b03-lr1e-3",
+    "weights": "weights/behavioral.pt"
+  },
+  "maia": {
+    "run": "maia-ft-lr3e-5-3ep",
+    "weights": "weights/maia.pt"
+  },
+  "maia3": {
+    "run": "maia3-ft-lr3e-5-3ep",
+    "weights": "weights/maia3.pt"
+  }
+}

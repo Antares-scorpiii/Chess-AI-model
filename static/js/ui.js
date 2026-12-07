@@ -36,15 +36,15 @@ window.addEventListener('load', async () => {
 
     // Update clock labels based on player side
     function updateClockLabels() {
-        const aiLabel = document.querySelector('.ruser .username');
-        const playerLabel = document.querySelector('.ruser:last-child .username');
+        const [aiLabel, playerLabel] = document.querySelectorAll('.main-board .ruser .username'); // top, bottom
         
+        const bot = ai.model ? `Aniruddh (${ai.model.name})` : 'Aniruddh';
         if (board.playerSide === 'white') {
-            aiLabel.textContent = 'AI Agent';
+            aiLabel.textContent = bot;
             playerLabel.textContent = 'You';
         } else {
             aiLabel.textContent = 'You';
-            playerLabel.textContent = 'AI Agent';
+            playerLabel.textContent = bot;
         }
     }
 
@@ -52,7 +52,7 @@ window.addEventListener('load', async () => {
     let gameHistory = [];
     const gameHistoryContainer = document.createElement('div');
     gameHistoryContainer.className = 'game-history';
-    gameHistoryContainer.innerHTML = '<div class="history-header">User vs Aniruddh\'s Bot</div><div class="history-tally">Wins: 0 | Losses: 0 | Draws: 0</div><div class="history-list"></div>';
+    gameHistoryContainer.innerHTML = '<div class="history-header">You vs Aniruddh</div><div class="history-tally">Wins: 0 | Losses: 0 | Draws: 0</div><div class="history-list"></div>';
     
     // Insert game history above settings
     const leftPanel = document.querySelector('.left-panel');
@@ -125,46 +125,137 @@ window.addEventListener('load', async () => {
         themeBtn.addEventListener('transitionend', () => themeBtn.classList.remove('spin'), { once: true });
     });
 
-    // Initialize board FIRST so it appears immediately
-    board.init();
-    console.log("Board Controller initialized");
+    // ── Start screen: pick a model, download only that one, then play ──────────────
+    const startScreen = document.getElementById('start');
+    const playScreen = document.getElementById('play');
+    const startForm = document.getElementById('start-form');
+    const modelList = document.getElementById('model-list');
+    const btnPlay = document.getElementById('btn-play');
+    const loadBox = document.getElementById('load');
+    const loadFill = document.getElementById('load-fill');
+    const loadText = document.getElementById('load-text');
+    const loadCancel = document.getElementById('load-cancel');
+    const startError = document.getElementById('start-error');
+    let models = [];
+    let loading = null; // AbortController while a model downloads
 
-    const modelBtns = document.querySelectorAll('.model-btn');
+    const mb = bytes => (bytes / 1e6).toFixed(1);
+    const pct = x => `${(100 * x).toFixed(1)}%`;
 
-    function updateActiveModelBtn() {
-        const activeConfig = ai.config && ai.config.model_type === 'maia'
-            ? 'model_config_maia.json'
-            : 'model_config_behavior.json';
-        modelBtns.forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.config === activeConfig);
-        });
+    function renderModels() {
+        modelList.querySelectorAll('.model-row').forEach(el => el.remove());
+        const chosen = models.some(m => m.id === settings.modelId) ? settings.modelId : models[models.length - 1].id;
+        for (const m of models) {
+            const row = document.createElement('label');
+            row.className = 'model-row';
+            row.innerHTML = `
+                <input type="radio" name="model" value="${m.id}" ${m.id === chosen ? 'checked' : ''}>
+                <span class="model-name">${m.name}</span>
+                <span class="model-line">${m.line}</span>
+                <span class="model-details"><span class="model-details-inner">
+                    <span class="model-stats">
+                        <span><span class="stat-label">First choice</span><b>${pct(m.top1)}</b></span>
+                        <span><span class="stat-label">In its top 5</span><b>${pct(m.top5)}</b></span>
+                        <span><span class="stat-label">Download</span><b>${mb(m.bytes)} MB</b></span>
+                    </span>
+                    <span class="model-arch">${m.arch}</span>
+                </span></span>`;
+            modelList.appendChild(row);
+        }
+        document.getElementById('drawer-models').innerHTML = models.map(m =>
+            `<li><b>${m.name}</b> <span>matches ${pct(m.top1)} · ${mb(m.bytes)} MB</span><br><span class="drawer-small">${m.line}</span></li>`
+        ).join('');
     }
 
-    console.log("Attempting to init AI...");
-    statusText.textContent = 'Loading AI model...';
+    function setStartState(state, message = '') {
+        // state: 'idle' | 'loading' | 'error'
+        btnPlay.hidden = state === 'loading';
+        loadBox.hidden = state !== 'loading';
+        startError.hidden = state !== 'error';
+        startError.textContent = message;
+        modelList.disabled = state === 'loading';
+        startForm.querySelectorAll('.segmented input').forEach(i => i.disabled = state === 'loading');
+    }
+
+    function showStart() {
+        playScreen.hidden = true;
+        startScreen.hidden = false;
+        setStartState('idle');
+        btnPlay.focus();
+    }
+
+    async function startGame(event) {
+        event.preventDefault();
+        const form = new FormData(startForm);
+        const model = models.find(m => m.id === form.get('model'));
+        const time = parseInt(form.get('time'), 10);
+        let side = form.get('side');
+        if (side === 'random') side = Math.random() < 0.5 ? 'white' : 'black';
+
+        loading = new AbortController();
+        setStartState('loading');
+        loadFill.style.width = '0%';
+        loadText.textContent = `Downloading ${model.name}…`;
+        try {
+            await ai.load(model, (got, total) => {
+                const frac = total ? Math.min(1, got / total) : 0;
+                loadFill.style.width = `${(100 * frac).toFixed(1)}%`;
+                loadText.textContent = `Downloading ${model.name} · ${mb(got)} / ${mb(total || got)} MB`;
+            }, loading.signal);
+        } catch (e) {
+            loading = null;
+            if (e.name === 'AbortError') { setStartState('idle'); return; }
+            console.error('Model load failed:', e);
+            setStartState('error', `Couldn't load ${model.name}. Check your connection and try again, or pick another model.`);
+            return;
+        }
+        loading = null;
+
+        settings.modelId = model.id;
+        settings.timeControl = time;
+        settings.playerSide = side;
+        Config.save(settings);
+
+        startScreen.hidden = true;
+        playScreen.hidden = false;
+        gameEnded = false;
+        game.setTimeControl(time);
+        game.reset();
+        board.setPlayerSide(side);
+        board.init(); // after the play screen is visible, so the board can size itself
+        timeButtons.forEach(btn => btn.classList.toggle('active',
+            parseInt(btn.dataset.time, 10) === time && btn.dataset.side === side));
+        updateClockLabels();
+        updateClocks();
+        moveList.innerHTML = '';
+        updateStatus();
+        if (side === 'black') board.playAI();
+    }
+
+    startForm.addEventListener('submit', startGame);
+    loadCancel.addEventListener('click', () => loading && loading.abort());
+
     try {
-        await ai.init();
-        console.log("AI Init complete");
-        updateActiveModelBtn();
-        statusText.textContent = 'Ready. Your turn.';
+        const r = await fetch('models.json');
+        models = await r.json();
+        renderModels();
     } catch (e) {
-        statusText.textContent = 'Error loading AI model!';
-        console.error("AI Init failed!", e);
+        console.error('models.json failed:', e);
+        setStartState('error', "Couldn't load the list of models. Reload the page to try again.");
     }
+    startForm.querySelector(`input[name="time"][value="${settings.timeControl}"]`)?.click();
 
-    modelBtns.forEach(btn => {
-        btn.addEventListener('click', async () => {
-            if (btn.classList.contains('active')) return;
-            statusText.textContent = 'Switching model...';
-            try {
-                await ai.switchModel(btn.dataset.config);
-                updateActiveModelBtn();
-                statusText.textContent = 'Ready. Your turn.';
-            } catch (e) {
-                statusText.textContent = 'Error loading model!';
-                console.error('Model switch failed:', e);
-            }
-        });
+    // ── Menu (right-side drawer, native <dialog>: Esc and focus handling come for free) ──
+    const menu = document.getElementById('menu');
+    document.getElementById('menu-btn').addEventListener('click', () => menu.showModal());
+    document.getElementById('menu-close').addEventListener('click', () => menu.close());
+    menu.addEventListener('click', e => { if (e.target === menu) menu.close(); }); // click on the backdrop
+    document.getElementById('btn-change-model').addEventListener('click', () => {
+        const inGame = !playScreen.hidden && game.chess.history().length > 0 && !game.chess.game_over() && !gameEnded;
+        if (inGame && !confirm('Leave this game and pick another model?')) return;
+        game.stopClock();
+        menu.close();
+        showStart();
     });
 
     // Update clocks

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "behavioral",
+    "name": "behavioral",
+    "line": "Learned only from my games. Knows my openings, loses the thread after.",
+    "arch": "ResNet \u00b7 4 blocks \u00d7 64 channels",
+    "file": "behavioral_model/model_quantized.onnx",
+    "encoding": "from_to_64x64",
+    "run": "b03-lr1e-3",
+    "top1": 0.3702,
+    "top5": 0.6969,
+    "params": 4505920,
+    "bytes": 5448307
+  },
+  {
+    "id": "maia",
+    "name": "maia",
+    "line": "A model of 1200-rated players, nudged toward me.",
+    "arch": "SE-ResNet (Lc0) \u00b7 6 blocks \u00d7 64 channels",
+    "file": "maia_model/maia_model_quantized.onnx",
+    "encoding": "maia_lc0_112",
+    "run": "maia-ft-lr3e-5-3ep",
+    "top1": 0.5551,
+    "top5": 0.9025,
+    "params": 866499,
+    "bytes": 12238137
+  },
+  {
+    "id": "maia3",
+    "name": "maia3",
+    "line": "The closest to how I play. Also knows who it's facing.",
+    "arch": "Transformer \u00b7 8 blocks \u00b7 23M parameters",
+    "file": "maia3_model/maia3_quantized.onnx",
+    "encoding": "maia3_4352",
+    "elo": 1289,
+    "run": "maia3-ft-lr3e-5-3ep",
+    "top1": 0.5848,
+    "top5": 0.9179,
+    "params": 22936580,
+    "bytes": 24755351
+  }
+]

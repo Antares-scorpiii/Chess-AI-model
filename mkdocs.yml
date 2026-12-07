@@ -1,5 +1,5 @@
 site_name: Chess AI
-site_description: A personal chess AI trained on your own Lichess games
+site_description: A chess bot that plays like me, trained on my Lichess games
 repo_url: https://github.com/Antares-scorpiii/Chess-AI-model
 
 theme:
@@ -18,24 +18,30 @@ extra_css:
   - stylesheets/extra.css
 
 nav:
-  - Home: index.md
-  - Getting Started: setup.md
-  - Models:
-    - Behavioral Cloning: behavioral.md
-    - Maia Finetuning: maia.md
-  - Board Encoding: encoding.md
-  - Deployment:
-    - ONNX Export & Quantization: deployment.md
-    - Browser Inference: browser.md
-  - Frontend: frontend.md
-  - References: references.md
+  - Overview: index.md
+  - Models: models.md
+  - Training & evaluation: training.md
+  - Results: results.md
+  - In the browser: browser.md
+  - Appendix:
+    - Encodings: encoding.md
+    - References: references.md
 
 markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed:
       alternate_style: true
   - admonition
+  - attr_list
+  - pymdownx.snippets:
+      base_path: docs
+      check_paths: true
+  - md_in_html
   - pymdownx.details
   - tables

@@ -99,10 +99,10 @@ def move_to_maia_index(move: chess.Move, board: chess.Board) -> int:
         # If move not in policy (illegal or special), return None
         return None
 
-def board_to_maia_tensor(board: chess.Board) -> np.ndarray:
+def board_to_maia_tensor_legacy(board: chess.Board) -> np.ndarray:
     """
-    Convert board to (112, 8, 8) tensor in Maia/Lc0 format.
-    Uses 112 planes (8 blocks of 13 planes + 8 metadata planes).
+    The original encoder: current position only, plane 12 set to 1. Kept only to evaluate the
+    Maia model deployed before the Lc0-correct encoder below (static/js/ai.js still matches this).
     """
     # Use mirror() if it's Black's turn to get the 'through-the-eyes-of-Black' board
     perspective_board = board.mirror() if board.turn == chess.BLACK else board
@@ -139,6 +139,54 @@ def board_to_maia_tensor(board: chess.Board) -> np.ndarray:
     # 111: All ones (Edge detection)
     tensor[111, :, :] = 1.0
     
+    return tensor
+
+def _lc0_piece_planes(tensor, board, base, flip):
+    """Fill planes base..base+11 with `board` seen by the side to move in the current position."""
+    view = board.mirror() if flip else board
+    for square, piece in view.piece_map().items():
+        plane = base + (0 if piece.color == chess.WHITE else 6) + piece.piece_type - 1
+        tensor[plane, square // 8, square % 8] = 1.0
+
+
+def board_to_maia_tensor(board: chess.Board) -> np.ndarray:
+    """
+    (112, 8, 8) tensor in Lc0's classical 112-plane input format, which Maia was trained on.
+    Needs the game history in board.move_stack (pass the live game board, or a copy of it).
+
+    Planes 13*h .. 13*h+12 for h = 0 (current) .. 7 (seven plies back):
+        0-5 own pieces, 6-11 opponent pieces, 12 = 1 if that position occurred earlier in the game.
+        All history steps use the *current* side to move's perspective; steps before the game start are 0.
+    104/105: own queenside/kingside castling, 106/107: opponent queenside/kingside castling
+    108: 1 if black is to move   109: halfmove clock (raw ply count)   110: 0   111: all ones
+    """
+    flip = board.turn == chess.BLACK
+    tensor = np.zeros((112, 8, 8), dtype=np.float32)
+
+    # Replay the game once to get every position and its repetition key
+    replay = board.root()
+    positions = [replay.copy(stack=False)]
+    for move in board.move_stack:
+        replay.push(move)
+        positions.append(replay.copy(stack=False))
+    keys = [p._transposition_key() for p in positions]
+
+    for h in range(8):
+        i = len(positions) - 1 - h
+        if i < 0:
+            break
+        _lc0_piece_planes(tensor, positions[i], 13 * h, flip)
+        if keys[i] in keys[:i]:
+            tensor[13 * h + 12] = 1.0
+
+    us, them = (chess.BLACK, chess.WHITE) if flip else (chess.WHITE, chess.BLACK)
+    tensor[104] = float(board.has_queenside_castling_rights(us))
+    tensor[105] = float(board.has_kingside_castling_rights(us))
+    tensor[106] = float(board.has_queenside_castling_rights(them))
+    tensor[107] = float(board.has_kingside_castling_rights(them))
+    tensor[108] = float(flip)
+    tensor[109] = float(board.halfmove_clock)
+    tensor[111] = 1.0
     return tensor
 
 def index_to_move(index: int, board: chess.Board = None) -> chess.Move:

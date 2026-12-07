@@ -7,13 +7,13 @@ from .features import board_to_tensor, move_to_index, tensor_flip_horizontal, mo
 
 def build_dataset(pgn_path: str, username: str, output_path: str):
     """Build HDF5 dataset from PGN file."""
-    boards, moves, results = [], [], []
+    boards, moves, results, game_ids, flipped, fens = [], [], [], [], [], []
     
     print(f"Parsing games from {pgn_path} for {username}...")
     
     positions_count = 0
 
-    for board, move, clock_ratio, result in tqdm(parse_games(pgn_path, username)):
+    for board, move, clock_ratio, result, game_idx in tqdm(parse_games(pgn_path, username)):
         tensor = board_to_tensor(board, clock_ratio)
         idx = move_to_index(move)
         result_val = {"1-0": 1.0, "0-1": -1.0, "1/2-1/2": 0.0}.get(result, 0.0)
@@ -22,12 +22,18 @@ def build_dataset(pgn_path: str, username: str, output_path: str):
         boards.append(tensor)
         moves.append(idx)
         results.append(result_val)
-        
-        # Flipped
+        game_ids.append(game_idx)
+        flipped.append(False)
+        fens.append(board.fen())
+
+        # Flipped (augmentation; kept in the same game so it never leaks across splits)
         boards.append(tensor_flip_horizontal(tensor))
         moves.append(move_index_flip_horizontal(idx))
         results.append(result_val)
-        
+        game_ids.append(game_idx)
+        flipped.append(True)
+        fens.append(board.fen())
+
         positions_count += 2
     
     if positions_count == 0:
@@ -43,6 +49,9 @@ def build_dataset(pgn_path: str, username: str, output_path: str):
         f.create_dataset("boards", data=boards, compression="gzip")
         f.create_dataset("moves", data=moves, compression="gzip")
         f.create_dataset("results", data=results, compression="gzip")
+        f.create_dataset("game_ids", data=np.array(game_ids, dtype=np.int32), compression="gzip")
+        f.create_dataset("flipped", data=np.array(flipped, dtype=bool), compression="gzip")
+        f.create_dataset("fens", data=np.array(fens, dtype=object), dtype=h5py.string_dtype(), compression="gzip")
         f.attrs["num_positions"] = len(moves)
         f.attrs["username"] = username
     

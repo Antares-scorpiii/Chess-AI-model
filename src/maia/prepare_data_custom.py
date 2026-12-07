@@ -11,13 +11,17 @@ def prepare_maia_data(input_pgn, output_dir, username=None, max_games=None):
     
     boards = []
     moves = []
+    game_ids = []
+    fens = []
     
     game_count = 0
+    game_idx = -1  # PGN order over all games, same numbering as parse_games
     with open(input_pgn) as pgn:
         while True:
             game = chess.pgn.read_game(pgn)
             if game is None:
                 break
+            game_idx += 1
                 
             player_color = None
             if username:
@@ -37,6 +41,8 @@ def prepare_maia_data(input_pgn, output_dir, username=None, max_games=None):
                     if move_idx is not None:
                         boards.append(planes)
                         moves.append(move_idx)
+                        game_ids.append(game_idx)
+                        fens.append(board.fen())
                 
                 board.push(move)
             
@@ -53,7 +59,8 @@ def prepare_maia_data(input_pgn, output_dir, username=None, max_games=None):
     moves = np.array(moves, dtype=np.int64)
     
     output_path = os.path.join(output_dir, "training_data.npz")
-    np.savez(output_path, boards=boards, moves=moves)
+    np.savez(output_path, boards=boards, moves=moves,
+             game_ids=np.array(game_ids, dtype=np.int32), fens=np.array(fens))
     print(f"Saved to {output_path}")
 
 if __name__ == "__main__":

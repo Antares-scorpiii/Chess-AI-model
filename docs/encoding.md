@@ -1,98 +1,77 @@
 # Board Encoding
 
-The two models use completely different board representations. Getting this exactly right is critical — a single plane in the wrong position means the model sees a nonsense board and plays random moves.
+Each model sees the board differently, and in every case a wrong input still produces legal-looking moves, just
+worse ones. That makes encoding bugs silent; the checks listed at the end are how they are caught.
 
-## Behavioral model: 19 planes
+| | behavioral | maia | maia3 |
+|---|---|---|---|
+| Shape | 19 × 8 × 8 | 112 × 8 × 8 | 64 tokens × 96 + 2 ratings |
+| History | current position only | last 8 positions | last 8 positions |
+| Orientation | absolute (White at the bottom) | side to move at the bottom | side to move at the bottom |
+| Extra inputs | castling, side to move, 50-move counter, my clock | castling, side to move, 50-move counter, repetitions | both players' ratings |
+| Moves | 4,096 from-to pairs | 1,858 Lc0 moves | 4,352 (from-to + promotions) |
+| Code | `board_to_tensor` | `board_to_maia_tensor` | CSSLab's `tokenize_board` |
 
-`src/core/data/features.py → board_to_tensor()`
+The Python encoders live in `src/core/data/features.py` (maia3 imports CSSLab's own code via
+`src/maia3/common.py`). The browser has matching encoders in `static/js/ai.js`.
 
-```
-Planes 0-5:   White pieces  (P, N, B, R, Q, K)
-Planes 6-11:  Black pieces  (p, n, b, r, q, k)
-Plane 12:     White kingside castling rights  (all 1s or all 0s)
-Plane 13:     White queenside castling rights
-Plane 14:     Black kingside castling rights
-Plane 15:     Black queenside castling rights
-Plane 16:     Side to move (1.0 = white, 0.0 = black)
-Plane 17:     50-move rule counter / 100
-Plane 18:     Clock ratio (time remaining / total time, from training)
-```
+## behavioral: 19 planes
 
-**Square indexing**: python-chess square numbering, a1=0 through h8=63. In the 8×8 grid, `tensor[plane, rank, file]` where rank 0 = first rank (white's side), rank 7 = eighth rank.
+| Planes | Content |
+|---|---|
+| 0–5 | White P, N, B, R, Q, K |
+| 6–11 | Black p, n, b, r, q, k |
+| 12–15 | Castling rights: White O-O, White O-O-O, Black O-O, Black O-O-O (whole plane 0 or 1) |
+| 16 | Side to move (1 = White) |
+| 17 | 50-move counter / 100 |
+| 18 | Clock: remaining time / starting time for the side to move |
 
-For the JavaScript frontend, chess.js `board()` returns `board[row][col]` where `row=0` is rank 8 and `row=7` is rank 1. The conversion is: `sqIdx = (7 - row) * 8 + col`.
+`tensor[plane, rank, file]` with a1 = (0, 0). chess.js lists the board from rank 8 down, so the browser maps
+row `r`, column `c` to `(7 − r) * 8 + c`.
 
-Pieces use absolute colors (white is always planes 0-5) regardless of whose turn it is. This is simpler but means the model has to learn the asymmetry explicitly.
+## maia: Lc0 112 planes
 
-## Maia model: 112 planes
+Lc0's classical input format, which maia was trained on:
 
-`src/core/data/features.py → board_to_maia_tensor()`
+| Planes | Content |
+|---|---|
+| 13·h + 0–5 | Own pieces, *h* plies ago (h = 0 … 7) |
+| 13·h + 6–11 | Opponent's pieces, *h* plies ago |
+| 13·h + 12 | 1 if that position had already occurred earlier in the game |
+| 104, 105 | Own queenside, kingside castling |
+| 106, 107 | Opponent's queenside, kingside castling |
+| 108 | 1 if Black is to move |
+| 109 | 50-move counter (raw ply count) |
+| 110 | 0 |
+| 111 | all ones |
 
-This is the Lc0 v20/v21 input format. 112 planes total.
+**Orientation.** Every history step is drawn from the perspective of the side to move *now*. When Black is to
+move, `board.mirror()` flips the ranks and swaps the colours, so "own pieces" are always planes 0–5 and the side
+to move always plays up the board. Moves are mirrored the same way before lookup in Lc0's move list (e7e5 → e2e4).
 
-### Block structure
+**History.** The encoder needs the game so far, so it reads `board.move_stack`. Steps before the first move are left at 0.
 
-Lc0 encodes 8 history timesteps (current + 7 previous positions). Each timestep is 13 planes:
+The original encoder (`board_to_maia_tensor_legacy`) filled only h = 0 and set the repetition plane to 1. It is kept
+only to score the maia model that was on the site before this work, which was trained with it; see
+[Models › maia](models.md).
 
-```
-Planes 0-5:   Own pieces    (P, N, B, R, Q, K from current player's view)
-Planes 6-11:  Opponent pieces
-Plane 12:     Repetition count
-```
+## maia3: square tokens
 
-With 8 timesteps: `8 × 13 = 104 planes`. In this project, only the current position is filled (planes 0-12). Planes 13-103 stay zero because we don't track game history. This deviates from Lc0 and costs base Maia a lot of accuracy; see [Known encoding gap](maia.md#known-encoding-gap).
+Each of the 64 squares is one token. A token holds the square's contents in each of the last 8 positions:
+12 one-hot piece types × 8 = 96 values, oldest first. Every position is mirrored when Black is to move in it, as in
+CSSLab's engine. Early in a game, the first position is repeated to fill the 8 slots.
 
-### Metadata planes (104-111)
+The two ratings aren't board features. Each becomes a learned embedding that is concatenated onto every token
+before the first layer (see [Models › maia3](models.md)).
 
-```
-Plane 104:   Own kingside castling rights
-Plane 105:   Own queenside castling rights
-Plane 106:   Opponent kingside castling rights
-Plane 107:   Opponent queenside castling rights
-Plane 108:   Side to move (always 1.0 — board is always from current player's view)
-Plane 109:   50-move rule counter / 100
-Plane 110:   (unused, stays 0)
-Plane 111:   All 1.0 (constant — Lc0 convention)
-```
+Moves are scored from the side to move's perspective, so a Black move is mirrored before lookup, as with maia.
 
-This project also sets plane 12 to all 1.0. In Lc0, plane 12 is the repetition flag and should be 0 for a position that has not repeated. The Python and JS encoders agree with each other, so the finetuned model is self-consistent, but they do not match what base Maia was trained on.
+## Checks
 
-### The perspective flip
-
-This is the most important thing to get right. The board is **always encoded from the perspective of the side to move**.
-
-When it's black's turn, python-chess `board.mirror()` is called. This:
-1. Flips the board vertically (rank 1 ↔ rank 8, same files)
-2. Swaps piece colors (black pieces become white, white becomes black)
-
-After this, the board looks like it's white's turn playing from the other side. Own pieces are always planes 0-5.
-
-**The key detail**: `board.mirror()` flips ranks only, not files. A piece on a7 (rank 7, file a) becomes a piece on a2 (rank 2, file a). The file doesn't change.
-
-In JavaScript, the translation is:
-
-```javascript
-// For white: chess.js row 0 = rank 8 = python rank 7
-// sqIdx = (7 - row) * 8 + col
-
-// For black: after rank-flip, chess.js row r maps to python rank r
-// sqIdx = row * 8 + col   <-- NOT (7-col), that's a file flip, wrong
-```
-
-Getting this wrong (e.g. doing a 180° rotation instead of a rank-flip) produces a board that looks plausible but encodes a completely different position. The model will produce moves, but they'll be nonsense.
-
-### Move encoding for black
-
-When building the training data, moves for black must be mirrored before being looked up in the policy index. Python-chess `chess.square_mirror(sq)` flips the rank: `sq ^ 56`.
-
-In UCI notation: rank `r` → rank `(9 - r)`. So a move from e7 to e5 becomes e2 to e4 in the policy index lookup.
-
-## Why the formats differ
-
-The behavioral model was designed from scratch for this project. Simple absolute encoding, no history, easy to understand.
-
-The Maia model is constrained to use the Lc0 format because the pretrained weights were trained with that encoding. Changing the encoding would require retraining from scratch and you'd lose all the value of the pretrained checkpoint.
-
-## Verifying correctness
-
-If the encoding is wrong, the model loads and runs without errors — it just plays badly or randomly. The easiest way to sanity-check: in the starting position, the board should have white pieces in rows 6-7 (chess.js convention), which should map to ranks 1-2 in the tensor. Print the first few planes and verify the pieces are where you expect them.
+- `python -m src.core.model.maia_weights`: base maia, loaded and fed the start position, must open with a
+  mainstream move and produce sane logits.
+- `python -m scripts.verify_maia3`: our maia3 inputs give the same move probabilities as CSSLab's own engine.
+- `python -m scripts.check_js_parity`: the browser's encoders (`static/js/ai.js`) build exactly the tensors the
+  Python ones do, position by position, for all three models.
+- Accuracy against my actual moves, which is what exposed both maia bugs. A wrong encoding doesn't crash; it
+  just scores lower.

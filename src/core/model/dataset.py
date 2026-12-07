@@ -7,14 +7,17 @@ class ChessDataset(Dataset):
     def __init__(self, hdf5_path: str):
         self.hdf5_path = hdf5_path
         
-        # The dataset is small enough (~120MB) to load entirely into RAM
-        # This completely removes the I/O bottleneck and makes training super fast
+        # Small enough (~1.2 GB as float32) to load entirely into RAM, which removes the I/O bottleneck
         with h5py.File(self.hdf5_path, "r") as f:
             # Pre-load as torch tensors
             self.boards = torch.tensor(f["boards"][:], dtype=torch.float32)
             self.moves = torch.tensor(f["moves"][:], dtype=torch.long)
             self.results = torch.tensor(f["results"][:], dtype=torch.float32)
             self.length = len(self.moves)
+            # Present in datasets built after the game-level split was added
+            self.game_ids = f["game_ids"][:]
+            self.flipped = f["flipped"][:]
+            self.fens = f["fens"].asstr()[:]
             
     def __len__(self):
         return self.length

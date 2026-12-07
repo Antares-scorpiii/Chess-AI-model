@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chess • Play Against behavioural model</title>
+    <title>Play against me · Chess AI</title>
+    <meta name="description" content="A chess bot that plays like me, trained on my Lichess games. Runs in your browser.">
 
     <link rel="stylesheet" href="https://unpkg.com/chessground@9.2.1/assets/chessground.base.css">
     <link rel="stylesheet" href="https://unpkg.com/chessground@9.2.1/assets/chessground.brown.css">
@@ -15,16 +16,49 @@
 
 <body class="brown cburnett coords-in">
 
-    <div class="layout-grid">
+    <main id="start" class="start" aria-labelledby="start-title">
+        <form class="start-panel" id="start-form">
+            <h1 id="start-title">Play against me</h1>
+            <p class="start-intro">Three models trained on my Lichess games, each guessing what I'd play. Pick one; only that one is downloaded.</p>
+
+            <fieldset class="model-list" id="model-list">
+                <legend class="visually-hidden">Opponent</legend>
+                <!-- rows are filled from models.json -->
+            </fieldset>
+
+            <div class="start-row">
+                <span class="start-label" id="side-label">I play</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="side-label">
+                    <label><input type="radio" name="side" value="white"><span>White</span></label>
+                    <label><input type="radio" name="side" value="random" checked><span>Random</span></label>
+                    <label><input type="radio" name="side" value="black"><span>Black</span></label>
+                </div>
+            </div>
+            <div class="start-row">
+                <span class="start-label" id="time-label">Clock</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="time-label">
+                    <label><input type="radio" name="time" value="180"><span>3+0</span></label>
+                    <label><input type="radio" name="time" value="300"><span>5+0</span></label>
+                    <label><input type="radio" name="time" value="600" checked><span>10+0</span></label>
+                </div>
+            </div>
+
+            <button type="submit" class="button button-play" id="btn-play">Play</button>
+
+            <div class="load" id="load" hidden aria-live="polite">
+                <div class="load-bar"><div class="load-fill" id="load-fill"></div></div>
+                <div class="load-text"><span id="load-text">Downloading…</span>
+                    <button type="button" class="link-button" id="load-cancel">Cancel</button></div>
+            </div>
+            <p class="start-error" id="start-error" role="alert" hidden></p>
+
+            <p class="start-note">Everything runs in your browser. <a href="https://antares-scorpiii.github.io/Chess-AI-model/training/" target="_blank" rel="noopener">How the models were measured</a></p>
+        </form>
+    </main>
+
+    <div class="layout-grid" id="play" hidden>
         <div class="left-panel">
             <div class="settings">
-                <div class="setting-row">
-                    <label>AI Model</label>
-                    <div class="model-toggle">
-                        <button class="model-btn" data-config="model_config_behavior.json">Behavioral</button>
-                        <button class="model-btn" data-config="model_config_maia.json">Maia</button>
-                    </div>
-                </div>
                 <div class="setting-row">
                     <label class="checkbox-label"><input type="checkbox" id="show-legal-moves" checked><span>Show legal
                             moves</span></label>
@@ -60,6 +94,13 @@
                     </div>
                 </div>
             </div>
+
+            <footer class="board-footer">
+                <span>Aniruddh Singh</span>
+                <a href="https://github.com/Antares-scorpiii/Chess-AI-model" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/242ps002/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://antares-scorpiii.github.io/Chess-AI-model/" target="_blank" rel="noopener">Docs</a>
+            </footer>
         </div>
 
         <div class="right-panel">
@@ -93,7 +134,37 @@
         window.Chessground = Chessground;
     </script>
 
-    <button id="theme-btn" aria-label="Toggle theme">
+    <button id="menu-btn" class="corner-btn" aria-label="Menu" aria-haspopup="dialog" aria-controls="menu">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+    </button>
+
+    <dialog id="menu" class="drawer" aria-labelledby="menu-title">
+        <div class="drawer-head">
+            <h2 id="menu-title">About this bot</h2>
+            <button type="button" class="corner-btn drawer-close" id="menu-close" aria-label="Close menu">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+        <p>A chess bot that tries to play like me, Aniruddh, mistakes included. It learned from 3,420 of my Lichess games and runs entirely in your browser; nothing is sent anywhere.</p>
+
+        <h3>The models</h3>
+        <ul class="drawer-models" id="drawer-models"><!-- filled from models.json --></ul>
+        <p class="drawer-small">"Matches" is how often the model's first choice was my actual move, on games it never trained on.</p>
+
+        <h3>Read more</h3>
+        <ul class="drawer-links">
+            <li><a href="https://antares-scorpiii.github.io/Chess-AI-model/" target="_blank" rel="noopener">Overview</a> <span>the project in two minutes</span></li>
+            <li><a href="https://antares-scorpiii.github.io/Chess-AI-model/models/" target="_blank" rel="noopener">How each model works</a> <span>architectures and limits</span></li>
+            <li><a href="https://antares-scorpiii.github.io/Chess-AI-model/training/" target="_blank" rel="noopener">How it was measured</a> <span>split, metrics, overfitting</span></li>
+            <li><a href="https://github.com/Antares-scorpiii/Chess-AI-model" target="_blank" rel="noopener">Code on GitHub</a> <span>train it on your own games</span></li>
+        </ul>
+
+        <button type="button" class="button drawer-change" id="btn-change-model">Change model</button>
+    </dialog>
+
+    <button id="theme-btn" class="corner-btn" aria-label="Toggle theme">
         <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
         </svg>

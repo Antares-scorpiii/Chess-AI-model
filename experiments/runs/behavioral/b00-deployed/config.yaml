@@ -1,0 +1,7 @@
+username: JarJarAmidala
+pgn_path: demo/games.pgn
+checkpoint: archive-files/old-deployed/behavioral_best_model.pt
+channels: 64
+num_res_blocks: 4
+note: Deployed before the game-level split; trained on most of these test games, so
+  optimistic.
