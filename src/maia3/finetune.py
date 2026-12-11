@@ -13,7 +13,7 @@ import torch
 import torch.nn.functional as F
 import yaml
 
-from src.core.experiment import RunRecorder, classification_metrics, split_by_game
+from src.core.experiment import RunRecorder, classification_metrics, save_predictions, split_by_game
 from src.maia3.common import forward, load_model, move_to_index
 
 DATA = "data/maia3/training_data.npz"
@@ -57,6 +57,13 @@ def evaluate(model, splits, fens, amp, prefix=""):
     return m
 
 
+def save_test_predictions(model, split, fens, game_ids, amp, run_dir):
+    """Per-position probabilities on the test split: <run>/test_predictions.csv."""
+    logits, moves = logits_of(model, split, amp)
+    save_predictions(os.path.join(run_dir, "test_predictions.csv"), logits, moves, fens[split.idx], move_to_index,
+                     game_ids[split.idx])
+
+
 def finetune(config, weights_path, output_path, device=None):
     run_name = config.get("run_name", "default")
     size = config.get("maia3_size", "maia3-23m")
@@ -92,6 +99,7 @@ def finetune(config, weights_path, output_path, device=None):
     if epochs == 0:
         metrics.update({k[len("base_"):]: v for k, v in metrics.items() if k.startswith("base_")})
         metrics.update({"best_epoch": 0, "epochs_run": 0, "train_seconds": 0.0})
+        save_test_predictions(model, splits["test"], fens, data["game_ids"], amp, recorder.dir)
         recorder.finish(metrics)
         return metrics
 
@@ -162,6 +170,7 @@ def finetune(config, weights_path, output_path, device=None):
     model.load_state_dict(torch.load(output_path, map_location=device, weights_only=True))
     metrics.update({"best_epoch": best_epoch, "epochs_run": epoch + 1, "train_seconds": round(time.time() - start, 1)})
     metrics.update(evaluate(model, splits, fens, amp))
+    save_test_predictions(model, splits["test"], fens, data["game_ids"], amp, recorder.dir)
     recorder.finish(metrics)
     print(f"Best epoch {best_epoch} | test legal top-1 {metrics['test_legal_top1_acc']:.4f} "
           f"(base {metrics['base_test_legal_top1_acc']:.4f})", flush=True)

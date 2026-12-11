@@ -15,6 +15,7 @@ import numpy as np
 import torch
 import yaml
 
+from src.core.data.parse import same_player
 from src.core.experiment import split_by_game
 from src.maia3.common import MOVES, forward, load_model, move_to_index
 from maia3.uci import Maia3UCIEngine, parse_args  # on sys.path via src.maia3.common
@@ -49,8 +50,7 @@ def main(n_games):
     checked, max_diff, top_agree = 0, 0.0, 0
     for gid in test_games:
         rows = np.where(data["game_ids"] == gid)[0]
-        user = cfg["username"].lower()
-        color = chess.WHITE if games[gid].headers["White"].lower() == user else chess.BLACK
+        color = chess.WHITE if same_player(games[gid].headers["White"], cfg["username"]) else chess.BLACK
         board, played, r = games[gid].board(), [], 0
         for move in games[gid].mainline_moves():
             if board.turn == color and move_to_index(move, board) is not None:

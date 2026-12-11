@@ -5,6 +5,7 @@ import argparse
 import yaml
 from tqdm import tqdm
 from src.core.data.features import board_to_maia_tensor, move_to_maia_index
+from src.core.data.parse import same_player
 
 def prepare_maia_data(input_pgn, output_dir, username=None, max_games=None):
     os.makedirs(output_dir, exist_ok=True)
@@ -25,9 +26,9 @@ def prepare_maia_data(input_pgn, output_dir, username=None, max_games=None):
                 
             player_color = None
             if username:
-                if game.headers.get("White", "").lower() == username.lower():
+                if same_player(game.headers.get("White", ""), username):
                     player_color = chess.WHITE
-                elif game.headers.get("Black", "").lower() == username.lower():
+                elif same_player(game.headers.get("Black", ""), username):
                     player_color = chess.BLACK
                 else:
                     continue

@@ -24,8 +24,8 @@ download: $(CONFIG)
 # Any PGN works (Lichess, chess.com, over-the-board...): it must exist and name you in its White/Black headers
 check-pgn: $(CONFIG)
 	@test -f "$(PGN)" || { echo "No PGN at $(PGN). Put your games there (any source), or run make download (Lichess)."; exit 1; }
-	@n=$$(grep -ciF -e '[White "$(USERNAME)"]' -e '[Black "$(USERNAME)"]' "$(PGN)"); \
-	 test "$$n" -gt 0 || { echo "No games for '$(USERNAME)' in $(PGN): username in $(CONFIG) must match the White/Black name in its headers."; exit 1; }; \
+	@n=$$(uv run python -m src.core.data.parse "$(PGN)" "$(USERNAME)"); \
+	 test "$$n" -gt 0 || { echo "No games for '$(USERNAME)' in $(PGN): username in $(CONFIG) must match the White/Black name in its headers (case, punctuation and word order are ignored)."; exit 1; }; \
 	 echo "$(PGN): $$n games with $(USERNAME)"
 
 data: behav-dataset maia-dataset maia3-dataset

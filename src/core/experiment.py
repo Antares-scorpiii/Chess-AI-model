@@ -20,6 +20,7 @@ FAMILIES = ("behavioral", "maia", "maia3")
 DATA_KEYS = ("username", "pgn_path")  # a run record belongs to the games it was made from
 SELECT_BY = "val_legal_top1_acc"
 TIE = 0.005  # runs within 0.5 pt of the best validation top-1 are tied; lowest validation loss wins
+TOP_K = (3, 5)  # top-k accuracies recorded besides top-1; each k gives top{k}_acc and legal_top{k}_acc
 
 
 def pick_best(rows):
@@ -73,13 +74,14 @@ def _metrics(logits, moves):
     logits_t = torch.from_numpy(logits)
     moves_t = torch.from_numpy(moves).long()
     pred = logits.argmax(1)
-    top5 = logits_t.topk(5, dim=1).indices
     labels = np.unique(moves)
     m = {
         "loss": float(F.cross_entropy(logits_t, moves_t)),
         "top1_acc": float((pred == moves).mean()),
-        "top5_acc": float((top5 == moves_t.unsqueeze(1)).any(1).float().mean()),
     }
+    for k in TOP_K:
+        topk = logits_t.topk(min(k, logits_t.shape[1]), dim=1).indices
+        m[f"top{k}_acc"] = float((topk == moves_t.unsqueeze(1)).any(1).float().mean())
     for avg in ("macro", "weighted"):
         p, r, f, _ = precision_recall_fscore_support(moves, pred, labels=labels, average=avg, zero_division=0)
         m[f"{avg}_precision"], m[f"{avg}_recall"], m[f"{avg}_f1"] = float(p), float(r), float(f)
@@ -99,6 +101,25 @@ def mask_illegal(logits, fens, legal_index_fn):
 def legal_argmax(logits, fens, legal_index_fn):
     """The move each position's model would play: the highest-scoring legal move (vocabulary index)."""
     return mask_illegal(logits, fens, legal_index_fn).argmax(1)
+
+
+def save_predictions(path, logits, moves, fens, legal_index_fn, game_ids=None, k=3):
+    """One CSV row per position: the played move, its probability and rank among legal moves, and the model's top k.
+
+    Probabilities are a softmax over legal moves only, as the site plays.
+    """
+    probs = torch.softmax(torch.from_numpy(mask_illegal(logits, fens, legal_index_fn)), 1).numpy()
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["game_id", "fen", "played", "p_played", "rank"] + [f"top{i + 1}" for i in range(k)])
+        for row, fen in enumerate(fens):
+            board = chess.Board(fen)
+            san = {legal_index_fn(mv, board): board.san(mv) for mv in board.legal_moves}
+            p = probs[row]
+            top = [i for i in np.argsort(-p)[:k] if i in san]
+            w.writerow(["" if game_ids is None else int(game_ids[row]), fen, san.get(int(moves[row]), "?"),
+                        f"{p[moves[row]]:.4f}", int((p > p[moves[row]]).sum()) + 1]
+                       + [f"{san[i]} {p[i]:.4f}" for i in top] + [""] * (k - len(top)))
 
 
 def classification_metrics(logits, moves, fens=None, legal_index_fn=None, prefix=""):

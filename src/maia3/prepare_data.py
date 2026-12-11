@@ -16,6 +16,7 @@ import chess.pgn
 import numpy as np
 import yaml
 
+from src.core.data.parse import same_player
 from src.maia3.common import game_tokens, move_to_index
 
 DEFAULT_ELO = 1500  # used only when a PGN header has no rating
@@ -36,9 +37,9 @@ def prepare(pgn_path, output_dir, username):
         while (game := chess.pgn.read_game(f)) is not None:
             game_idx += 1
             h = game.headers
-            if h.get("White", "").lower() == username.lower():
+            if same_player(h.get("White", ""), username):
                 color, me, opp = chess.WHITE, rating(h, "WhiteElo"), rating(h, "BlackElo")
-            elif h.get("Black", "").lower() == username.lower():
+            elif same_player(h.get("Black", ""), username):
                 color, me, opp = chess.BLACK, rating(h, "BlackElo"), rating(h, "WhiteElo")
             else:
                 continue

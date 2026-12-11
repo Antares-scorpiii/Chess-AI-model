@@ -1,7 +1,21 @@
+import re
+import sys
+
 import chess
 import chess.pgn
 import io
 from typing import Iterator, Tuple
+
+
+def name_key(name: str) -> frozenset:
+    """A name as a set of lowercase words: 'Gukesh,D', 'Gukesh D' and 'D Gukesh' are one player."""
+    return frozenset(re.findall(r"[\w-]+", name.lower()))  # _ and - belong to Lichess usernames
+
+
+def same_player(name: str, username: str) -> bool:
+    """True if a PGN White/Black header names `username` (case, punctuation and word order ignored)."""
+    return bool(name_key(username)) and name_key(name) == name_key(username)
+
 
 def parse_games(pgn_path: str, your_username: str) -> Iterator[Tuple[chess.Board, chess.Move, float, str, int]]:
     """
@@ -16,8 +30,8 @@ def parse_games(pgn_path: str, your_username: str) -> Iterator[Tuple[chess.Board
                 break
             game_idx += 1
             
-            white = game.headers.get("White", "").lower()
-            black = game.headers.get("Black", "").lower()
+            white = game.headers.get("White", "")
+            black = game.headers.get("Black", "")
             result = game.headers.get("Result", "*")
             
             time_control = game.headers.get("TimeControl", "300+3")
@@ -28,10 +42,10 @@ def parse_games(pgn_path: str, your_username: str) -> Iterator[Tuple[chess.Board
             except:
                 initial_seconds = 300.0 # Default if unknown
 
-            if your_username.lower() not in [white, black]:
+            if not (same_player(white, your_username) or same_player(black, your_username)):
                 continue
             
-            you_are_white = your_username.lower() == white
+            you_are_white = same_player(white, your_username)
             board = game.board()
             
             node = game
@@ -52,3 +66,10 @@ def parse_games(pgn_path: str, your_username: str) -> Iterator[Tuple[chess.Board
                 
                 board.push(move)
                 node = next_node
+
+
+if __name__ == "__main__":
+    # make check-pgn: python -m src.core.data.parse <pgn> <username> prints how many games name the player
+    with open(sys.argv[1]) as f:
+        print(sum(same_player(h.get("White", ""), sys.argv[2]) or same_player(h.get("Black", ""), sys.argv[2])
+                  for h in iter(lambda: chess.pgn.read_headers(f), None)))

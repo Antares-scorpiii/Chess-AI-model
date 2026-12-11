@@ -75,7 +75,7 @@ cp config.example.yaml config.yaml
 ```
 
 ```yaml
-username: "your name, exactly as it appears in your PGN"
+username: "your name as it appears in your PGN"
 pgn_path: "data/games.pgn"
 ```
 
@@ -92,15 +92,16 @@ gitignored, so it doesn't exist in a fresh clone:
 mkdir -p data && cp ~/Downloads/my_games.pgn data/games.pgn
 ```
 
-Several sources can be joined into one file (`cat a.pgn b.pgn > data/games.pgn`); if your name differs between
-them, make it the same in the headers. `pgn_path` can also point anywhere else. Then:
+Several sources can be joined into one file (`cat a.pgn b.pgn > data/games.pgn`); if your name is spelt differently
+between them (more or fewer words), make it the same in the headers. `pgn_path` can also point anywhere else. Then:
 
 ```bash
 make data sweep site serve
 ```
 
 `make data` starts with `make check-pgn`, which stops with a clear message if the file is missing or none of its
-games has `username` as White or Black (case is ignored). What is read from the PGN:
+games has `username` as White or Black. Case, punctuation and word order are ignored (`Gukesh,D` matches
+`Gukesh D`), but every word must match, and `_` and `-` count, as in Lichess usernames. What is read from the PGN:
 
 | PGN field | Used for | If it's missing |
 |---|---|---|
@@ -141,7 +142,8 @@ line and run `make sweep`; only the new run trains. Each run writes `experiments
 |---|---|
 | `config.yaml` | Every setting the run used, including which games |
 | `history.csv` | Train and validation metrics per epoch |
-| `metrics.json` | Final validation and test metrics from the best epoch |
+| `metrics.json` | Final validation and test metrics from the best epoch, including top-1, top-3 and top-5 |
+| `test_predictions.csv` | maia3 only: for each test position, the move played, its probability and rank, and the model's top 3 |
 
 `uv run python -m scripts.sweep --summary-only` rebuilds `docs/results.md` and `experiments/summary.csv`.
 

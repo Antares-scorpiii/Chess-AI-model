@@ -18,12 +18,12 @@ import yaml
 
 from src.core.experiment import FAMILIES, SELECT_BY, load_runs, pick_best
 
-_LEGAL = ["legal_top1_acc", "legal_top5_acc", "legal_loss", "legal_macro_precision", "legal_macro_recall",
+_LEGAL = ["legal_top1_acc", "legal_top3_acc", "legal_top5_acc", "legal_loss", "legal_macro_precision", "legal_macro_recall",
           "legal_macro_f1", "legal_weighted_precision", "legal_weighted_recall", "legal_weighted_f1",
-          "top1_acc", "top5_acc", "loss"]
+          "top1_acc", "top3_acc", "top5_acc", "loss"]
 SUMMARY_COLS = (["model", "run_name", "note", "base_weights", "params", "best_epoch", "epochs_run", "train_seconds",
                  "val_legal_top1_acc", "val_legal_loss"] + [f"test_{k}" for k in _LEGAL]
-                + ["base_val_legal_top1_acc", "base_test_legal_top1_acc", "base_test_legal_top5_acc", "base_test_legal_loss"])
+                + ["base_val_legal_top1_acc", "base_test_legal_top1_acc", "base_test_legal_top3_acc", "base_test_legal_top5_acc", "base_test_legal_loss"])
 HP_KEYS = {"behavioral": ["channels", "num_res_blocks", "dropout", "lr", "weight_decay", "batch_size", "epochs"],
            "maia": ["ELO", "finetune_lr", "finetune_batch_size", "finetune_epochs", "finetune_weight_decay"],
            "maia3": ["maia3_size", "elo_override", "finetune_lr", "finetune_batch_size", "finetune_epochs",
